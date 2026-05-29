@@ -1,106 +1,197 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Termos de Serviço — SERRAL Angola</title>
-  <meta name="description" content="Termos de Serviço da SERRAL Angola — Serralharia de Ferros e Alumínios, Lda.">
-  <style>
-    :root { --ink: #071018; --orange: #ef6f2e; --white: #ffffff; --soft: rgba(255,255,255,0.72); --line: rgba(255,255,255,0.14); }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; }
-    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--ink); color: var(--white); min-height: 100svh; }
-    a { color: var(--orange); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    header { border-bottom: 1px solid var(--line); padding: 24px clamp(20px, 5vw, 80px); display: flex; align-items: center; }
-    .logo-text { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
-    .logo-text span { color: var(--orange); }
-    main { max-width: 780px; margin: 0 auto; padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 40px); }
-    .badge { display: inline-block; background: rgba(239,111,46,0.15); color: var(--orange); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 12px; border-radius: 99px; margin-bottom: 20px; }
-    h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 700; letter-spacing: -0.5px; line-height: 1.15; margin-bottom: 12px; }
-    .updated { color: var(--soft); font-size: 14px; margin-bottom: 48px; }
-    h2 { font-size: 18px; font-weight: 600; margin: 40px 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-    p, li { color: var(--soft); font-size: 15px; line-height: 1.75; margin-bottom: 14px; }
-    ul { padding-left: 20px; margin-bottom: 14px; }
-    li { margin-bottom: 6px; }
-    .highlight { background: rgba(255,255,255,0.05); border-left: 3px solid var(--orange); padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 20px 0; }
-    footer { border-top: 1px solid var(--line); padding: 24px clamp(20px, 5vw, 80px); color: var(--soft); font-size: 13px; display: flex; gap: 20px; flex-wrap: wrap; }
-    footer a { color: var(--soft); }
-    footer a:hover { color: var(--white); }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Termos de Serviço — SERRAL Angola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  :root {
+    --bg: #09090b; --base: #111114; --card: #18181b;
+    --text: #f8fafc; --muted: #a1a1aa; --muted2: #71717a;
+    --border: rgba(255,255,255,0.08); --accent: #fbbf24; --accent2: #fcd34d;
+  }
+  body { background: var(--bg); color: var(--text); font-family: "Barlow", system-ui, sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+  .container { max-width: 1440px; margin: 0 auto; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* NAV */
+  nav.main-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(9,9,11,0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); transition: transform 0.35s cubic-bezier(.4,0,.2,1); }
+  nav.main-nav.nav-hidden { transform: translateY(-100%); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; min-height: 80px; position: relative; }
+  .logo img { height: 48px; width: auto; display: block; }
+  .nav-links { display: none; gap: 32px; list-style: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); }
+  @media (min-width: 768px) { .nav-links { display: flex; } }
+  .nav-links a { font-family: "Barlow Condensed", sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); text-decoration: none; }
+  .menu-toggle { display: flex; flex-direction: column; justify-content: center; align-items: center; width: 44px; height: 44px; background: none; border: none; cursor: pointer; gap: 5px; padding: 0; }
+  @media (min-width: 768px) { .menu-toggle { display: none; } }
+  .bars span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
+
+  /* MOBILE MENU */
+  .mobile-menu { position: fixed; inset: 0; z-index: 200; background: var(--bg); display: flex; flex-direction: column; padding: 24px; transform: translateX(100%); transition: transform 0.35s cubic-bezier(.4,0,.2,1); }
+  .mobile-menu.open { transform: translateX(0); }
+  .mobile-menu-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 48px; }
+  .mobile-menu-close { background: none; border: none; color: var(--text); cursor: pointer; padding: 8px; }
+  .mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .mobile-menu .mlink { font-family: "Barlow Condensed", sans-serif; font-size: clamp(36px, 8vw, 56px); font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; color: var(--text); text-decoration: none; display: block; padding: 4px 0; transition: color 0.2s; }
+  .mobile-menu .mlink:hover, .mobile-menu .mlink.active { color: var(--accent); text-decoration: none; }
+  .mcta { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+  .mcta .primary { background: var(--accent); color: #0a0a0c; font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; padding: 14px 24px; border-radius: 12px; text-align: center; text-decoration: none; }
+  .mcta .ghost { border: 1px solid var(--border); color: var(--text); font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; padding: 13px 24px; border-radius: 12px; text-align: center; text-decoration: none; }
+
+  /* CONTEÚDO */
+  .legal-wrap { max-width: 780px; margin: 0 auto; padding: clamp(40px,6vw,80px) clamp(20px,5vw,40px); padding-top: 140px; }
+  .badge { display: inline-block; background: rgba(251,191,36,0.12); color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 12px; border-radius: 99px; margin-bottom: 20px; font-family: "Barlow Condensed", sans-serif; }
+  h1 { font-family: "Barlow Condensed", sans-serif; font-size: clamp(32px,5vw,52px); font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; line-height: 1.05; margin-bottom: 12px; }
+  .updated { color: var(--muted); font-size: 14px; margin-bottom: 48px; }
+  h2 { font-family: "Barlow Condensed", sans-serif; font-size: 22px; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; margin: 40px 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); color: var(--text); }
+  p, li { color: var(--muted); font-size: 15px; line-height: 1.75; margin-bottom: 14px; }
+  ul { padding-left: 20px; margin-bottom: 14px; }
+  li { margin-bottom: 6px; }
+  .highlight { background: rgba(255,255,255,0.04); border-left: 3px solid var(--accent); padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+  strong { color: var(--text); }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 28px clamp(20px,5vw,48px); }
+  .footer-inner { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  @media (min-width: 768px) { .footer-inner { flex-direction: row; align-items: center; justify-content: space-between; } }
+  .footer-legal { display: flex; gap: 20px; flex-wrap: wrap; }
+  .footer-legal a { color: var(--muted2); font-size: 13px; text-decoration: none; transition: color 0.2s; }
+  .footer-legal a:hover { color: var(--text); text-decoration: none; }
+  .footer-copy { color: var(--muted2); font-size: 13px; }
+  .footer-tag { font-style: italic; color: var(--muted2); font-size: 13px; }
+
+  /* WA float */
+  .wa-float { position: fixed; bottom: 24px; left: 24px; z-index: 50; width: 52px; height: 52px; border-radius: 50%; background: #25d366; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(37,211,102,0.4); transition: transform 0.2s; }
+  .wa-float:hover { transform: scale(1.08); text-decoration: none; }
+</style>
 </head>
 <body>
-  <header>
-    <a href="https://serralangola.com" style="display:flex;align-items:center;gap:12px;color:var(--white);">
-      <div class="logo-text">SERRAL <span>Angola</span></div>
-    </a>
-  </header>
-
-  <main>
-    <div class="badge">Legal</div>
-    <h1>Termos de Serviço</h1>
-    <p class="updated">Última actualização: 25 de Maio de 2026</p>
-
-    <p>Ao utilizar os serviços digitais da <strong>SERRAL — Serralharia de Ferros e Alumínios, Lda.</strong> ("SERRAL Angola"), incluindo o nosso website, perfis de redes sociais e canais de comunicação, aceita os presentes Termos de Serviço.</p>
-
-    <h2>1. Sobre a SERRAL Angola</h2>
-    <p>SERRAL — Serralharia de Ferros e Alumínios, Lda. é uma empresa angolana especializada em fabrico e instalação de estruturas em alumínio, vidro e ferro, sediada em Luanda, Angola.</p>
-    <p>Email: <a href="mailto:apoioaocliente@serralangola.com">apoioaocliente@serralangola.com</a> | Tel: +244 928 124 079</p>
-
-    <h2>2. Serviços prestados</h2>
-    <p>A SERRAL Angola presta os seguintes serviços:</p>
-    <ul>
-      <li>Fabrico e instalação de caixilharia em alumínio</li>
-      <li>Estruturas em vidro e alumínio (fachadas, divisórias, varandas)</li>
-      <li>Portões, gradeamentos e estruturas em ferro</li>
-      <li>Visitas técnicas e elaboração de orçamentos</li>
-      <li>Manutenção e reparação de estruturas existentes</li>
+<nav class="main-nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="index.html#inicio" class="logo"><img src="assets/serral-logo-white.png" alt="SERRAL" /></a>
+    <ul class="nav-links">
+      <li><a href="index.html#inicio">Início</a></li>
+      <li><a href="Sobre.html">Quem Somos</a></li>
+      <li><a href="Servicos.html">Serviços</a></li>
+      <li><a href="Portfolio.html">Projetos</a></li>
+      <li><a href="index.html#contacto">Contacto</a></li>
     </ul>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+      <span class="bars"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-head">
+    <a href="index.html#inicio" class="logo"><img src="assets/serral-logo-white.png" alt="SERRAL" /></a>
+    <button class="mobile-menu-close" id="menuClose" aria-label="Fechar menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <ul>
+    <li><a class="mlink" href="index.html#inicio">Início</a></li>
+    <li><a class="mlink" href="Sobre.html">Quem Somos</a></li>
+    <li><a class="mlink" href="Servicos.html">Serviços</a></li>
+    <li><a class="mlink" href="Portfolio.html">Projetos</a></li>
+    <li><a class="mlink" href="index.html#contacto">Contacto</a></li>
+  </ul>
+  <div class="mcta">
+    <a class="primary" href="index.html#contacto">Pedir Orçamento</a>
+    <a class="ghost" href="https://wa.me/244928124079?text=Ol%C3%A1%20Serral%2C%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</div>
+<main class="legal-wrap">
+  <span class="badge">Legal</span>
+  <h1>Termos de Serviço</h1>
+  <p class="updated">Última actualização: Maio 2026</p>
 
-    <h2>3. Comunicações digitais</h2>
-    <p>Ao contactar-nos através de WhatsApp, Instagram Direct, Facebook Messenger ou email, autoriza a SERRAL Angola a:</p>
-    <ul>
-      <li>Responder às suas mensagens e pedidos</li>
-      <li>Guardar o histórico de comunicação para referência futura</li>
-      <li>Utilizar os dados de contacto fornecidos para o seguimento do seu pedido</li>
-    </ul>
-    <p>As mensagens são conservadas por um máximo de 90 dias e depois eliminadas automaticamente.</p>
+  <div class="highlight">
+    <p>Ao utilizar o site da SERRAL ou ao solicitar os nossos serviços, aceita os presentes Termos de Serviço. Leia-os com atenção.</p>
+  </div>
 
-    <h2>4. Orçamentos e propostas</h2>
-    <ul>
-      <li>Os orçamentos fornecidos são indicativos e válidos por 30 dias a partir da data de emissão</li>
-      <li>Os preços podem variar em função das medidas definitivas, materiais escolhidos e condições de acesso ao local</li>
-      <li>A proposta final é emitida após visita técnica ao local</li>
-    </ul>
+  <h2>1. Identificação da Empresa</h2>
+  <p><strong>SERRAL — Serralharia de Ferros e Alumínios, Lda.</strong><br>
+  Luanda, Angola<br>
+  Email: <a href="mailto:encomendas@serralangola.com">encomendas@serralangola.com</a><br>
+  Telefone: +244 928 124 079</p>
 
-    <h2>5. Propriedade intelectual</h2>
-    <p>Todo o conteúdo publicado nos canais digitais da SERRAL Angola (fotografias, textos, logótipos, designs) é propriedade da empresa. É proibida a reprodução sem autorização prévia por escrito.</p>
+  <h2>2. Serviços Prestados</h2>
+  <p>A SERRAL fornece serviços de serralharia especializada, incluindo:</p>
+  <ul>
+    <li>Caixilharia de alumínio — janelas, portas e fachadas</li>
+    <li>Vidro e divisórias — vidro temperado, laminado e sistemas de divisórias</li>
+    <li>Ferro e estruturas metálicas — portões, guardas, escadas e coberturas</li>
+  </ul>
 
-    <h2>6. Limitação de responsabilidade</h2>
-    <div class="highlight">
-      <p style="margin:0">A SERRAL Angola não se responsabiliza por danos indirectos decorrentes da utilização dos seus canais digitais. A informação disponível online é meramente indicativa e não substitui uma proposta formal.</p>
+  <h2>3. Pedidos de Orçamento</h2>
+  <p>Os orçamentos são elaborados gratuitamente mediante visita técnica ou envio de memória descritiva. Um orçamento não constitui contrato. A execução do serviço fica sujeita à aceitação formal do orçamento e ao pagamento do sinal acordado.</p>
+
+  <h2>4. Prazos de Execução</h2>
+  <p>Os prazos indicados nos orçamentos são estimativas. A SERRAL compromete-se a cumprir os prazos acordados, podendo estes ser afectados por factores fora do seu controlo (disponibilidade de materiais, condições da obra, força maior).</p>
+
+  <h2>5. Pagamentos</h2>
+  <p>As condições de pagamento são definidas em cada orçamento. Em geral:</p>
+  <ul>
+    <li>Sinal de 40–50% na aceitação do orçamento</li>
+    <li>Restante valor na conclusão e entrega da obra</li>
+  </ul>
+
+  <h2>6. Garantias</h2>
+  <p>Os nossos trabalhos têm garantia de 12 meses para defeitos de fabrico e montagem. Excluem-se danos causados por uso indevido, vandalismo ou desgaste normal.</p>
+
+  <h2>7. Propriedade Intelectual</h2>
+  <p>Todo o conteúdo deste site (textos, imagens, logótipos, desenhos técnicos) é propriedade da SERRAL. É proibida a reprodução sem autorização escrita.</p>
+
+  <h2>8. Limitação de Responsabilidade</h2>
+  <p>A SERRAL não se responsabiliza por danos indirectos resultantes da utilização deste site ou de informações nele contidas.</p>
+
+  <h2>9. Lei Aplicável</h2>
+  <p>Estes termos regem-se pela legislação angolana. Qualquer litígio será submetido à jurisdição dos tribunais de Luanda.</p>
+
+  <h2>10. Contacto</h2>
+  <p>Para questões sobre estes termos:<br>
+  <a href="mailto:encomendas@serralangola.com">encomendas@serralangola.com</a> · +244 928 124 079</p>
+</main>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-copy">© 2026 <strong style="color:var(--text);font-style:italic;">SERRAL</strong>. Todos os direitos reservados.</div>
+    <div class="footer-legal">
+      <a href="privacy.html">Política de Privacidade</a>
+      <a href="terms.html">Termos de Serviço</a>
+      <a href="data-deletion.html">Eliminação de Dados</a>
     </div>
-
-    <h2>7. Privacidade</h2>
-    <p>O tratamento dos seus dados pessoais é regido pela nossa <a href="/privacy.html">Política de Privacidade</a>.</p>
-
-    <h2>8. Lei aplicável</h2>
-    <p>Estes Termos são regidos pela lei angolana. Qualquer litígio será submetido à jurisdição dos tribunais de Luanda, Angola.</p>
-
-    <h2>9. Alterações</h2>
-    <p>A SERRAL Angola reserva-se o direito de actualizar estes Termos em qualquer momento. A data de "última actualização" reflecte a versão mais recente.</p>
-
-    <h2>10. Contacto</h2>
-    <p>Para esclarecimentos sobre estes Termos:<br>
-    Email: <a href="mailto:apoioaocliente@serralangola.com">apoioaocliente@serralangola.com</a><br>
-    Telefone: +244 928 124 079</p>
-  </main>
-
-  <footer>
-    <span>© 2026 SERRAL Angola. Todos os direitos reservados.</span>
-    <a href="/privacy.html">Privacidade</a>
-    <a href="/terms.html">Termos</a>
-    <a href="/data-deletion.html">Eliminação de Dados</a>
-    <a href="https://serralangola.com">Voltar ao site</a>
-  </footer>
+    <div class="footer-tag">Não é alumínio. É superioridade.</div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/244928124079?text=Ol%C3%A1%20Serral%2C%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.997 2C6.477 2 2 6.477 2 12c0 1.887.522 3.652 1.432 5.163L2.05 22l4.978-1.306A9.951 9.951 0 0011.997 22C17.523 22 22 17.523 22 12S17.523 2 11.997 2zm0 18.154a8.142 8.142 0 01-4.152-1.135l-.298-.177-3.083.808.823-3.003-.194-.308A8.154 8.154 0 013.846 12c0-4.494 3.657-8.154 8.151-8.154 4.494 0 8.157 3.66 8.157 8.154s-3.663 8.154-8.157 8.154z"/></svg>
+</a>
+<script>
+(function(){
+  const nav=document.getElementById('mainNav');
+  const toggle=document.getElementById('menuToggle');
+  const menu=document.getElementById('mobileMenu');
+  const close=document.getElementById('menuClose');
+  if(toggle)toggle.addEventListener('click',()=>menu.classList.add('open'));
+  if(close)close.addEventListener('click',()=>menu.classList.remove('open'));
+  let lastY=window.scrollY,ticking=false;
+  window.addEventListener('scroll',()=>{
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(()=>{
+      const y=window.scrollY,d=y-lastY;
+      if(y<80)nav.classList.remove('nav-hidden');
+      else if(d>6)nav.classList.add('nav-hidden');
+      else if(d<-6)nav.classList.remove('nav-hidden');
+      lastY=y;ticking=false;
+    });
+  },{passive:true});
+})();
+</script>
 </body>
 </html>

@@ -1,117 +1,197 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Política de Privacidade — SERRAL Angola</title>
-  <meta name="description" content="Política de Privacidade da SERRAL Angola — Serralharia de Ferros e Alumínios, Lda.">
-  <style>
-    :root { --ink: #071018; --orange: #ef6f2e; --white: #ffffff; --soft: rgba(255,255,255,0.72); --line: rgba(255,255,255,0.14); }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; }
-    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--ink); color: var(--white); min-height: 100svh; padding: 0; }
-    a { color: var(--orange); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    header { border-bottom: 1px solid var(--line); padding: 24px clamp(20px, 5vw, 80px); display: flex; align-items: center; gap: 16px; }
-    .logo-text { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
-    .logo-text span { color: var(--orange); }
-    main { max-width: 780px; margin: 0 auto; padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 40px); }
-    .badge { display: inline-block; background: rgba(239,111,46,0.15); color: var(--orange); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 12px; border-radius: 99px; margin-bottom: 20px; }
-    h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 700; letter-spacing: -0.5px; line-height: 1.15; margin-bottom: 12px; }
-    .updated { color: var(--soft); font-size: 14px; margin-bottom: 48px; }
-    h2 { font-size: 18px; font-weight: 600; margin: 40px 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-    p, li { color: var(--soft); font-size: 15px; line-height: 1.75; margin-bottom: 14px; }
-    ul { padding-left: 20px; margin-bottom: 14px; }
-    li { margin-bottom: 6px; }
-    .highlight { background: rgba(255,255,255,0.05); border-left: 3px solid var(--orange); padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 20px 0; }
-    footer { border-top: 1px solid var(--line); padding: 24px clamp(20px, 5vw, 80px); color: var(--soft); font-size: 13px; display: flex; gap: 20px; flex-wrap: wrap; }
-    footer a { color: var(--soft); }
-    footer a:hover { color: var(--white); }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Política de Privacidade — SERRAL Angola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  :root {
+    --bg: #09090b; --base: #111114; --card: #18181b;
+    --text: #f8fafc; --muted: #a1a1aa; --muted2: #71717a;
+    --border: rgba(255,255,255,0.08); --accent: #fbbf24; --accent2: #fcd34d;
+  }
+  body { background: var(--bg); color: var(--text); font-family: "Barlow", system-ui, sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+  .container { max-width: 1440px; margin: 0 auto; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* NAV */
+  nav.main-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(9,9,11,0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); transition: transform 0.35s cubic-bezier(.4,0,.2,1); }
+  nav.main-nav.nav-hidden { transform: translateY(-100%); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; min-height: 80px; position: relative; }
+  .logo img { height: 48px; width: auto; display: block; }
+  .nav-links { display: none; gap: 32px; list-style: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); }
+  @media (min-width: 768px) { .nav-links { display: flex; } }
+  .nav-links a { font-family: "Barlow Condensed", sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); text-decoration: none; }
+  .menu-toggle { display: flex; flex-direction: column; justify-content: center; align-items: center; width: 44px; height: 44px; background: none; border: none; cursor: pointer; gap: 5px; padding: 0; }
+  @media (min-width: 768px) { .menu-toggle { display: none; } }
+  .bars span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
+
+  /* MOBILE MENU */
+  .mobile-menu { position: fixed; inset: 0; z-index: 200; background: var(--bg); display: flex; flex-direction: column; padding: 24px; transform: translateX(100%); transition: transform 0.35s cubic-bezier(.4,0,.2,1); }
+  .mobile-menu.open { transform: translateX(0); }
+  .mobile-menu-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 48px; }
+  .mobile-menu-close { background: none; border: none; color: var(--text); cursor: pointer; padding: 8px; }
+  .mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .mobile-menu .mlink { font-family: "Barlow Condensed", sans-serif; font-size: clamp(36px, 8vw, 56px); font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; color: var(--text); text-decoration: none; display: block; padding: 4px 0; transition: color 0.2s; }
+  .mobile-menu .mlink:hover, .mobile-menu .mlink.active { color: var(--accent); text-decoration: none; }
+  .mcta { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+  .mcta .primary { background: var(--accent); color: #0a0a0c; font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; padding: 14px 24px; border-radius: 12px; text-align: center; text-decoration: none; }
+  .mcta .ghost { border: 1px solid var(--border); color: var(--text); font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; padding: 13px 24px; border-radius: 12px; text-align: center; text-decoration: none; }
+
+  /* CONTEÚDO */
+  .legal-wrap { max-width: 780px; margin: 0 auto; padding: clamp(40px,6vw,80px) clamp(20px,5vw,40px); padding-top: 140px; }
+  .badge { display: inline-block; background: rgba(251,191,36,0.12); color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 12px; border-radius: 99px; margin-bottom: 20px; font-family: "Barlow Condensed", sans-serif; }
+  h1 { font-family: "Barlow Condensed", sans-serif; font-size: clamp(32px,5vw,52px); font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; line-height: 1.05; margin-bottom: 12px; }
+  .updated { color: var(--muted); font-size: 14px; margin-bottom: 48px; }
+  h2 { font-family: "Barlow Condensed", sans-serif; font-size: 22px; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; margin: 40px 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); color: var(--text); }
+  p, li { color: var(--muted); font-size: 15px; line-height: 1.75; margin-bottom: 14px; }
+  ul { padding-left: 20px; margin-bottom: 14px; }
+  li { margin-bottom: 6px; }
+  .highlight { background: rgba(255,255,255,0.04); border-left: 3px solid var(--accent); padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+  strong { color: var(--text); }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 28px clamp(20px,5vw,48px); }
+  .footer-inner { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  @media (min-width: 768px) { .footer-inner { flex-direction: row; align-items: center; justify-content: space-between; } }
+  .footer-legal { display: flex; gap: 20px; flex-wrap: wrap; }
+  .footer-legal a { color: var(--muted2); font-size: 13px; text-decoration: none; transition: color 0.2s; }
+  .footer-legal a:hover { color: var(--text); text-decoration: none; }
+  .footer-copy { color: var(--muted2); font-size: 13px; }
+  .footer-tag { font-style: italic; color: var(--muted2); font-size: 13px; }
+
+  /* WA float */
+  .wa-float { position: fixed; bottom: 24px; left: 24px; z-index: 50; width: 52px; height: 52px; border-radius: 50%; background: #25d366; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(37,211,102,0.4); transition: transform 0.2s; }
+  .wa-float:hover { transform: scale(1.08); text-decoration: none; }
+</style>
 </head>
 <body>
-  <header>
-    <a href="https://serralangola.com" style="display:flex;align-items:center;gap:12px;color:var(--white);">
-      <div class="logo-text">SERRAL <span>Angola</span></div>
-    </a>
-  </header>
-
-  <main>
-    <div class="badge">Legal</div>
-    <h1>Política de Privacidade</h1>
-    <p class="updated">Última actualização: 25 de Maio de 2026</p>
-
-    <p>A <strong>SERRAL — Serralharia de Ferros e Alumínios, Lda.</strong> ("SERRAL Angola", "nós") respeita a sua privacidade. Esta Política descreve como recolhemos, usamos e protegemos os seus dados pessoais quando interage connosco através do nosso website, WhatsApp Business, Instagram ou outras plataformas digitais.</p>
-
-    <h2>1. Quem somos</h2>
-    <p>SERRAL — Serralharia de Ferros e Alumínios, Lda.<br>
-    Luanda, República de Angola<br>
-    Contacto: <a href="mailto:apoioaocliente@serralangola.com">apoioaocliente@serralangola.com</a><br>
-    Telefone: +244 928 124 079</p>
-
-    <h2>2. Dados que recolhemos</h2>
-    <p>Recolhemos os seguintes dados pessoais quando interage connosco:</p>
-    <ul>
-      <li><strong>Identificação:</strong> nome, número de telefone, endereço de email</li>
-      <li><strong>Mensagens:</strong> conteúdo das mensagens enviadas via WhatsApp, Instagram Direct ou formulários de contacto</li>
-      <li><strong>Dados de utilização:</strong> informações sobre como usa os nossos serviços digitais</li>
-      <li><strong>Dados de redes sociais:</strong> identificador público (PSID) e mensagens quando interage através da nossa página de Instagram ou Facebook</li>
+<nav class="main-nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="index.html#inicio" class="logo"><img src="assets/serral-logo-white.png" alt="SERRAL" /></a>
+    <ul class="nav-links">
+      <li><a href="index.html#inicio">Início</a></li>
+      <li><a href="Sobre.html">Quem Somos</a></li>
+      <li><a href="Servicos.html">Serviços</a></li>
+      <li><a href="Portfolio.html">Projetos</a></li>
+      <li><a href="index.html#contacto">Contacto</a></li>
     </ul>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+      <span class="bars"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-head">
+    <a href="index.html#inicio" class="logo"><img src="assets/serral-logo-white.png" alt="SERRAL" /></a>
+    <button class="mobile-menu-close" id="menuClose" aria-label="Fechar menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <ul>
+    <li><a class="mlink" href="index.html#inicio">Início</a></li>
+    <li><a class="mlink" href="Sobre.html">Quem Somos</a></li>
+    <li><a class="mlink" href="Servicos.html">Serviços</a></li>
+    <li><a class="mlink" href="Portfolio.html">Projetos</a></li>
+    <li><a class="mlink" href="index.html#contacto">Contacto</a></li>
+  </ul>
+  <div class="mcta">
+    <a class="primary" href="index.html#contacto">Pedir Orçamento</a>
+    <a class="ghost" href="https://wa.me/244928124079?text=Ol%C3%A1%20Serral%2C%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</div>
+<main class="legal-wrap">
+  <span class="badge">Legal</span>
+  <h1>Política de Privacidade</h1>
+  <p class="updated">Última actualização: Maio 2026</p>
 
-    <h2>3. Como usamos os seus dados</h2>
-    <ul>
-      <li>Responder às suas mensagens e pedidos de orçamento</li>
-      <li>Agendar e gerir visitas técnicas</li>
-      <li>Enviar actualizações sobre encomendas e projectos</li>
-      <li>Melhorar os nossos serviços e comunicações</li>
-      <li>Cumprir obrigações legais e regulatórias</li>
-    </ul>
+  <div class="highlight">
+    <p>A SERRAL — Serralharia de Ferros e Alumínios, Lda. respeita a sua privacidade e compromete-se a proteger os seus dados pessoais em conformidade com o Regulamento Geral de Protecção de Dados (RGPD).</p>
+  </div>
 
-    <div class="highlight">
-      <p style="margin:0">Nunca vendemos, alugamos ou partilhamos os seus dados pessoais com terceiros para fins comerciais sem o seu consentimento explícito.</p>
+  <h2>1. Responsável pelo Tratamento</h2>
+  <p><strong>SERRAL — Serralharia de Ferros e Alumínios, Lda.</strong><br>
+  Luanda, Angola<br>
+  Email: <a href="mailto:encomendas@serralangola.com">encomendas@serralangola.com</a><br>
+  Telefone: +244 928 124 079</p>
+
+  <h2>2. Dados que Recolhemos</h2>
+  <p>Recolhemos apenas os dados necessários para responder aos seus pedidos:</p>
+  <ul>
+    <li>Nome e apelido</li>
+    <li>Número de telefone</li>
+    <li>Endereço de email (quando fornecido)</li>
+    <li>Descrição do projecto ou serviço pretendido</li>
+  </ul>
+
+  <h2>3. Finalidade do Tratamento</h2>
+  <p>Os seus dados são utilizados exclusivamente para:</p>
+  <ul>
+    <li>Responder a pedidos de orçamento</li>
+    <li>Contacto comercial relacionado com os nossos serviços</li>
+    <li>Envio de informações sobre obras e projectos (apenas se solicitado)</li>
+  </ul>
+
+  <h2>4. Base Legal</h2>
+  <p>O tratamento dos seus dados baseia-se no seu consentimento expresso ao submeter o formulário de contacto, ou no interesse legítimo da empresa para resposta a pedidos comerciais.</p>
+
+  <h2>5. Partilha de Dados</h2>
+  <p>A SERRAL não vende, aluga ou partilha os seus dados pessoais com terceiros, excepto quando obrigada por lei ou necessário para a prestação do serviço solicitado.</p>
+
+  <h2>6. Cookies e Redes Sociais</h2>
+  <p>O nosso site pode utilizar cookies técnicos essenciais para o funcionamento. Utilizamos o Pixel do Facebook/Meta para medição de desempenho de anúncios. Pode gerir as suas preferências de cookies no seu browser ou solicitar a eliminação dos seus dados através do link abaixo.</p>
+
+  <h2>7. Os Seus Direitos</h2>
+  <p>Tem o direito de aceder, rectificar, eliminar ou opor-se ao tratamento dos seus dados. Para exercer estes direitos, contacte-nos em <a href="mailto:encomendas@serralangola.com">encomendas@serralangola.com</a>.</p>
+  <p>Para pedidos de eliminação de dados relacionados com o Meta/Facebook, utilize o nosso formulário: <a href="data-deletion.html">Eliminação de Dados</a>.</p>
+
+  <h2>8. Retenção de Dados</h2>
+  <p>Os dados são conservados pelo período necessário para a finalidade que motivou a sua recolha, ou pelo prazo legalmente exigido.</p>
+
+  <h2>9. Contacto</h2>
+  <p>Para qualquer questão relacionada com a privacidade dos seus dados:<br>
+  <a href="mailto:encomendas@serralangola.com">encomendas@serralangola.com</a> · +244 928 124 079</p>
+</main>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-copy">© 2026 <strong style="color:var(--text);font-style:italic;">SERRAL</strong>. Todos os direitos reservados.</div>
+    <div class="footer-legal">
+      <a href="privacy.html">Política de Privacidade</a>
+      <a href="terms.html">Termos de Serviço</a>
+      <a href="data-deletion.html">Eliminação de Dados</a>
     </div>
-
-    <h2>4. Dados recolhidos via Instagram e Facebook</h2>
-    <p>Quando interage com a nossa conta de Instagram ou página de Facebook (incluindo mensagens directas), a Meta Platforms, Inc. partilha connosco informações necessárias para responder às suas mensagens. Esses dados incluem o seu identificador de utilizador na plataforma e o conteúdo das mensagens.</p>
-    <p>Utilizamos esses dados exclusivamente para responder às suas perguntas e prestar apoio ao cliente. Os dados são armazenados de forma segura e eliminados automaticamente após 90 dias.</p>
-
-    <h2>5. Partilha de dados</h2>
-    <p>Os seus dados podem ser partilhados apenas com:</p>
-    <ul>
-      <li><strong>Prestadores de serviços técnicos</strong> que nos ajudam a operar os nossos sistemas (ex: alojamento web, serviços de email)</li>
-      <li><strong>Autoridades competentes</strong> quando exigido por lei</li>
-    </ul>
-
-    <h2>6. Segurança</h2>
-    <p>Adoptamos medidas técnicas e organizacionais adequadas para proteger os seus dados contra acesso não autorizado, perda ou destruição acidental.</p>
-
-    <h2>7. Os seus direitos</h2>
-    <p>Tem direito a:</p>
-    <ul>
-      <li>Aceder aos seus dados pessoais que detemos</li>
-      <li>Solicitar a correcção de dados incorrectos</li>
-      <li>Solicitar a eliminação dos seus dados</li>
-      <li>Opor-se ao tratamento dos seus dados</li>
-    </ul>
-    <p>Para exercer estes direitos, contacte-nos em <a href="mailto:apoioaocliente@serralangola.com">apoioaocliente@serralangola.com</a> ou consulte a nossa <a href="/data-deletion.html">página de eliminação de dados</a>.</p>
-
-    <h2>8. Retenção de dados</h2>
-    <p>Conservamos os seus dados pessoais apenas pelo tempo necessário para as finalidades descritas nesta Política ou conforme exigido por lei. As mensagens recebidas via Instagram e WhatsApp são eliminadas automaticamente após 90 dias.</p>
-
-    <h2>9. Alterações a esta Política</h2>
-    <p>Podemos actualizar esta Política periodicamente. A data de "última actualização" no topo indica quando foi revista pela última vez. O uso continuado dos nossos serviços após alterações constitui aceitação da Política actualizada.</p>
-
-    <h2>10. Contacto</h2>
-    <p>Para questões sobre esta Política de Privacidade:<br>
-    Email: <a href="mailto:apoioaocliente@serralangola.com">apoioaocliente@serralangola.com</a><br>
-    Telefone: +244 928 124 079</p>
-  </main>
-
-  <footer>
-    <span>© 2026 SERRAL Angola. Todos os direitos reservados.</span>
-    <a href="/privacy.html">Privacidade</a>
-    <a href="/terms.html">Termos</a>
-    <a href="/data-deletion.html">Eliminação de Dados</a>
-    <a href="https://serralangola.com">Voltar ao site</a>
-  </footer>
+    <div class="footer-tag">Não é alumínio. É superioridade.</div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/244928124079?text=Ol%C3%A1%20Serral%2C%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.997 2C6.477 2 2 6.477 2 12c0 1.887.522 3.652 1.432 5.163L2.05 22l4.978-1.306A9.951 9.951 0 0011.997 22C17.523 22 22 17.523 22 12S17.523 2 11.997 2zm0 18.154a8.142 8.142 0 01-4.152-1.135l-.298-.177-3.083.808.823-3.003-.194-.308A8.154 8.154 0 013.846 12c0-4.494 3.657-8.154 8.151-8.154 4.494 0 8.157 3.66 8.157 8.154s-3.663 8.154-8.157 8.154z"/></svg>
+</a>
+<script>
+(function(){
+  const nav=document.getElementById('mainNav');
+  const toggle=document.getElementById('menuToggle');
+  const menu=document.getElementById('mobileMenu');
+  const close=document.getElementById('menuClose');
+  if(toggle)toggle.addEventListener('click',()=>menu.classList.add('open'));
+  if(close)close.addEventListener('click',()=>menu.classList.remove('open'));
+  let lastY=window.scrollY,ticking=false;
+  window.addEventListener('scroll',()=>{
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(()=>{
+      const y=window.scrollY,d=y-lastY;
+      if(y<80)nav.classList.remove('nav-hidden');
+      else if(d>6)nav.classList.add('nav-hidden');
+      else if(d<-6)nav.classList.remove('nav-hidden');
+      lastY=y;ticking=false;
+    });
+  },{passive:true});
+})();
+</script>
 </body>
 </html>

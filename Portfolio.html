@@ -392,6 +392,9 @@
     .footer-inner { padding: 0 48px; flex-direction: row; align-items: center; justify-content: space-between; }
   }
   .footer-tag { font-style: italic; color: var(--muted); }
+  .footer-legal { display: flex; gap: 16px; flex-wrap: wrap; }
+  .footer-legal a { color: var(--muted2); font-size: 13px; text-decoration: none; }
+  .footer-legal a:hover { color: var(--text); }
 
   /* Lightbox */
   .lightbox {
@@ -1533,7 +1536,8 @@ function App() {
 
       <footer>
         <div className="footer-inner">
-          <div>© 2025 SERRAL. Todos os direitos reservados.</div>
+          <div>© 2026 SERRAL. Todos os direitos reservados.</div>
+          <div className="footer-legal"><a href="privacy.html">Política de Privacidade</a><a href="terms.html">Termos de Serviço</a><a href="data-deletion.html">Eliminação de Dados</a></div>
           <div className="footer-tag">Caixilharia · Vidro · Estruturas · Luanda, Angola</div>
         </div>
       </footer>
