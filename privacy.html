@@ -31,9 +31,6 @@
   @media (min-width: 768px) { .nav-links { display: flex; } }
   .nav-links a { font-size: 14px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--text); text-decoration: none; transition: color 0.2s; font-weight: 600; }
   .nav-links a:hover, .nav-links a.active { color: var(--accent); text-decoration: none; }
-  .btn-nav { background: var(--text); color: #000; border: none; padding: 12px 20px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; font-weight: 700; cursor: pointer; border-radius: 100px; transition: transform 0.2s; text-decoration: none; }
-  .btn-nav:hover { transform: translateY(-1px); }
-  @media (max-width: 767px) { .btn-nav { display: none; } }
   .menu-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: transparent; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; color: var(--text); }
   @media (min-width: 768px) { .menu-toggle { display: none; } }
 
@@ -93,7 +90,6 @@
       <li><a href="Portfolio.html">Projetos</a></li>
       <li><a href="index.html#contacto">Contacto</a></li>
     </ul>
-    <a class="btn-nav" href="index.html#contacto">Orçamento</a>
     <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
