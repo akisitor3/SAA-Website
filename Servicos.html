@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SERRAL — Serviços</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+  :root {
+    --bg: #09090b;
+    --base: #111114;
+    --card: #18181b;
+    --text: #f8fafc;
+    --muted: #a1a1aa;
+    --muted2: #71717a;
+    --border: rgba(255,255,255,0.08);
+    --accent: #fbbf24;
+    --accent2: #fcd34d;
+  }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Barlow', system-ui, sans-serif;
+    font-size: 16px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  .container { max-width: 1440px; margin: 0 auto; }
+
+  /* NAV */
+  nav.main-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(9,9,11,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transform: translateY(0);
+    transition: transform 0.35s cubic-bezier(.4,.0,.2,1);
+  }
+  nav.main-nav.nav-hidden { transform: translateY(-100%); }
+  .nav-inner {
+    max-width: 1440px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 24px;
+    position: relative;
+    min-height: 96px;
+  }
+  @media (min-width: 1024px) { .nav-inner { padding: 24px 40px; min-height: 120px; } }
+  .logo {
+    display: inline-flex; align-items: center; text-decoration: none;
+    position: absolute; left: 24px; top: 50%; transform: translateY(-50%); z-index: 2;
+  }
+  @media (min-width: 1024px) { .logo { left: 40px; } }
+  .logo img { height: 130px; width: auto; display: block; }
+  @media (min-width: 1024px) { .logo img { height: 170px; } }
+  .nav-links { display: none; gap: 32px; list-style: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  @media (min-width: 768px) { .nav-links { display: flex; } }
+  .nav-links a {
+    font-size: 14px; text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--text); text-decoration: none;
+    transition: color 0.2s; font-weight: 600;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+  .btn-nav {
+    background: var(--text); color: #000;
+    border: none; padding: 12px 20px;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; font-weight: 700;
+    cursor: pointer; border-radius: 100px;
+    transition: transform 0.2s;
+    text-decoration: none;
+  }
+  .btn-nav:hover { transform: translateY(-1px); }
+  @media (max-width: 767px) { .btn-nav { display: none; } }
+  .menu-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px;
+    background: transparent; border: 1px solid var(--border);
+    border-radius: 8px; cursor: pointer;
+    color: var(--text);
+    position: relative; z-index: 250;
+    margin-left: auto;
+  }
+  .menu-toggle .bars { position: relative; width: 22px; height: 16px; }
+  .menu-toggle .bars span { position: absolute; left: 0; right: 0; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.3s ease, top 0.3s ease, opacity 0.2s ease; }
+  .menu-toggle .bars span:nth-child(1) { top: 0; }
+  .menu-toggle .bars span:nth-child(2) { top: 7px; }
+  .menu-toggle .bars span:nth-child(3) { top: 14px; }
+  .menu-toggle.is-open .bars span:nth-child(1) { top: 7px; transform: rotate(45deg); }
+  .menu-toggle.is-open .bars span:nth-child(2) { opacity: 0; }
+  .menu-toggle.is-open .bars span:nth-child(3) { top: 7px; transform: rotate(-45deg); }
+  .nav-links { display: none !important; }
+
+  .mobile-menu {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(9,9,11,0.98);
+    backdrop-filter: blur(20px);
+    display: flex; flex-direction: column;
+    padding: 24px;
+    opacity: 0; transform: scale(1.04);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.4,.0,.2,1), visibility 0s 0.8s;
+    visibility: hidden;
+  }
+  .mobile-menu.open { opacity: 1; transform: scale(1); visibility: visible; transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.4,.0,.2,1), visibility 0s; }
+  body:has(.mobile-menu.open) nav.main-nav { display: none; }
+  .mobile-menu ul { flex: 1; justify-content: center; align-items: center; text-align: center; }
+  .mobile-menu .mlink { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; overflow: hidden; position: relative; line-height: 1.05; display: block; }
+  .mobile-menu .mlink-orig, .mobile-menu .mlink-clone { display: block; transition: transform 0.5s cubic-bezier(.4,0,.2,1); }
+  .mobile-menu .mlink-clone { position: absolute; top: 100%; left: 0; width: 100%; color: var(--accent); }
+  .mobile-menu .mlink:hover .mlink-orig, .mobile-menu .mlink:hover .mlink-clone, .mobile-menu .mlink:focus .mlink-orig, .mobile-menu .mlink:focus .mlink-clone { transform: translateY(-100%); }
+  .mobile-menu.open .mlink { opacity: 1; transform: translateY(0); }
+  .mobile-menu.open li:nth-child(1) .mlink { transition-delay: 0.1s; }
+  .mobile-menu.open li:nth-child(2) .mlink { transition-delay: 0.2s; }
+  .mobile-menu.open li:nth-child(3) .mlink { transition-delay: 0.3s; }
+  .mobile-menu.open li:nth-child(4) .mlink { transition-delay: 0.4s; }
+  .mobile-menu.open li:nth-child(5) .mlink { transition-delay: 0.5s; }
+  .mobile-menu-head { display: flex; align-items: center; justify-content: flex-end; margin-bottom: 48px; }
+  .mobile-menu .logo { display: none !important; }
+  .mobile-menu-close {
+    width: 44px; height: 44px;
+    background: transparent; border: 1px solid var(--border);
+    border-radius: 8px; cursor: pointer; color: var(--text);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .mobile-menu a.mlink {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 40px; font-weight: 700; letter-spacing: -0.01em;
+    color: var(--text); text-decoration: none;
+    padding: 12px 0; display: block;
+    border-bottom: 1px solid var(--border);
+    text-transform: uppercase;
+  }
+  .mobile-menu a.mlink.active { color: var(--accent); }
+  .mobile-menu .mcta { margin-top: auto; padding-top: 32px; display: flex; flex-direction: column; gap: 12px; }
+  .mobile-menu .mcta a {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 16px 20px; border-radius: 100px;
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 700;
+    text-decoration: none;
+  }
+  .mobile-menu .mcta .primary { background: var(--text); color: #000; }
+  .mobile-menu .mcta .ghost { border: 1px solid var(--border); color: var(--text); }
+
+  /* TYPE */
+  .eyebrow {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; font-weight: 700;
+    letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--accent);
+    padding: 6px 12px;
+    border: 1px solid rgba(251,191,36,0.3);
+    border-radius: 100px;
+  }
+  .section-h {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900; line-height: 1; letter-spacing: -0.02em;
+    text-transform: uppercase; max-width: 900px;
+    margin-top: 20px;
+  }
+  .section-h em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  /* HERO */
+  .svc-hero {
+    position: relative;
+    padding: 180px 24px 100px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background:
+      radial-gradient(60% 50% at 20% 10%, rgba(251,191,36,0.08), transparent 70%),
+      radial-gradient(40% 40% at 90% 90%, rgba(251,191,36,0.04), transparent 70%),
+      var(--bg);
+  }
+  @media (min-width: 1024px) { .svc-hero { padding: 220px 48px 120px; } }
+  .svc-hero-inner { max-width: 1100px; }
+  .svc-hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(52px, 8vw, 120px);
+    font-weight: 900; line-height: 0.92;
+    letter-spacing: -0.025em; text-transform: uppercase;
+    margin-top: 28px;
+  }
+  .svc-hero h1 em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .svc-hero p.lede {
+    max-width: 640px; margin-top: 28px;
+    font-size: 19px; line-height: 1.65; color: var(--muted);
+  }
+  .svc-hero .jump {
+    margin-top: 48px;
+    display: flex; flex-wrap: wrap; gap: 10px;
+  }
+  .svc-hero .jump a {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    border: 1px solid var(--border); border-radius: 100px;
+    color: var(--muted); text-decoration: none;
+    transition: all 0.25s;
+    background: rgba(24,24,27,0.4);
+  }
+  .svc-hero .jump a:hover {
+    color: var(--text); border-color: rgba(251,191,36,0.4);
+    background: rgba(251,191,36,0.08);
+  }
+  .svc-hero .jump a .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* SPECIALTY ROW */
+  .spec-band { padding: 120px 24px; border-bottom: 1px solid var(--border); }
+  @media (min-width: 1024px) { .spec-band { padding: 160px 48px; } }
+  .spec-band.alt { background: var(--base); }
+
+  .spec-grid {
+    display: grid; gap: 60px; align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .spec-grid { grid-template-columns: 1fr 1fr; gap: 80px; }
+    .spec-band.reverse .spec-grid .spec-copy { order: 2; }
+    .spec-band.reverse .spec-grid .spec-media { order: 1; }
+  }
+
+  .spec-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(80px, 12vw, 180px);
+    font-weight: 900; line-height: 0.85;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(251,191,36,0.4);
+    letter-spacing: -0.04em;
+    display: block;
+    margin-bottom: 20px;
+  }
+  .spec-kicker {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 14px;
+  }
+  .spec-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(38px, 5.5vw, 72px);
+    font-weight: 900; line-height: 0.98;
+    letter-spacing: -0.02em; text-transform: uppercase;
+  }
+  .spec-tag {
+    margin-top: 18px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(20px, 2.2vw, 28px);
+    font-weight: 600;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.3;
+    max-width: 560px;
+  }
+  .spec-tag em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .spec-desc {
+    margin-top: 26px;
+    font-size: 17px; line-height: 1.7; color: var(--muted);
+    max-width: 560px;
+  }
+
+  .spec-meta {
+    margin-top: 36px;
+    display: grid; gap: 18px;
+    max-width: 560px;
+  }
+  .spec-meta-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 20px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+  }
+  .spec-meta-row:last-child { border-bottom: 1px solid var(--border); }
+  .spec-meta-row .k {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--muted2);
+    padding-top: 3px;
+  }
+  .spec-meta-row .v {
+    font-size: 16px; color: var(--text); line-height: 1.55;
+  }
+  .spec-meta-row .v strong {
+    color: var(--accent); font-weight: 700;
+  }
+
+  /* MEDIA */
+  .spec-media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 40px 80px -30px rgba(0,0,0,0.7);
+  }
+  .spec-media img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: contrast(1.05) saturate(1.05);
+    transition: transform 1.4s cubic-bezier(.2,.8,.2,1);
+  }
+  .spec-media:hover img { transform: scale(1.04); }
+  .spec-media::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(9,9,11,0) 55%, rgba(9,9,11,0.75) 100%);
+    pointer-events: none;
+  }
+  .spec-media-caption {
+    position: absolute; left: 24px; right: 24px; bottom: 22px;
+    z-index: 1;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+  .spec-media-caption .tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent);
+    padding: 6px 12px;
+    background: rgba(10,10,12,0.75);
+    border: 1px solid rgba(251,191,36,0.25);
+    border-radius: 4px;
+    backdrop-filter: blur(8px);
+  }
+  .spec-media-caption .sig {
+    font-size: 12px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase;
+  }
+
+  /* WHY SERRAL */
+  .why-band {
+    padding: 120px 24px; border-bottom: 1px solid var(--border);
+    background:
+      radial-gradient(50% 60% at 80% 20%, rgba(251,191,36,0.06), transparent 70%),
+      var(--base);
+  }
+  @media (min-width: 1024px) { .why-band { padding: 160px 48px; } }
+  .why-head { max-width: 860px; }
+  .why-lede {
+    margin-top: 24px;
+    font-size: 19px; color: var(--muted); line-height: 1.6;
+    max-width: 680px;
+  }
+
+  .pilares {
+    display: grid; gap: 24px; margin-top: 64px;
+  }
+  @media (min-width: 768px) { .pilares { grid-template-columns: repeat(3, 1fr); } }
+  .pilar {
+    position: relative;
+    padding: 40px 32px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(24,24,27,0.7) 0%, rgba(10,10,12,0.7) 100%);
+    transition: transform 0.4s, border-color 0.4s;
+    overflow: hidden;
+  }
+  .pilar::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0.4; transition: opacity 0.3s;
+  }
+  .pilar:hover { transform: translateY(-4px); border-color: rgba(251,191,36,0.3); }
+  .pilar:hover::before { opacity: 1; }
+  .pilar-icon {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    background: rgba(251,191,36,0.1);
+    border: 1px solid rgba(251,191,36,0.25);
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--accent);
+    margin-bottom: 28px;
+  }
+  .pilar-t {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px; font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  .pilar-d {
+    margin-top: 16px;
+    color: var(--muted); font-size: 16px; line-height: 1.7;
+  }
+
+  /* CTA */
+  .cta-band {
+    padding: 120px 24px;
+    background:
+      radial-gradient(60% 80% at 50% 0%, rgba(251,191,36,0.1), transparent 70%),
+      var(--bg);
+    border-top: 1px solid var(--border);
+  }
+  @media (min-width: 1024px) { .cta-band { padding: 160px 48px; } }
+  .cta-inner {
+    max-width: 900px; margin: 0 auto;
+    text-align: center;
+  }
+  .cta-h {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(44px, 6vw, 80px);
+    font-weight: 900; line-height: 0.98;
+    letter-spacing: -0.02em; text-transform: uppercase;
+    margin-top: 24px;
+  }
+  .cta-h em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .cta-sub {
+    max-width: 640px; margin: 28px auto 0;
+    font-size: 18px; color: var(--muted); line-height: 1.65;
+  }
+  .cta-btns {
+    margin-top: 44px;
+    display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;
+  }
+  .btn-primary, .btn-ghost {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 18px 28px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 800;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .btn-primary {
+    background: var(--accent); color: #000;
+    border: 1px solid var(--accent);
+  }
+  .btn-primary:hover { transform: translateY(-2px); background: var(--accent2); }
+  .btn-ghost {
+    color: var(--text); border: 1px solid var(--border);
+    background: transparent;
+  }
+  .btn-ghost:hover { border-color: var(--text); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 24px;
+  }
+  .footer-inner {
+    max-width: 1440px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 16px;
+    justify-content: space-between; align-items: center;
+    font-size: 13px; color: var(--muted);
+  }
+  .footer-tag { font-style: italic; color: var(--muted2); }
+
+  /* FADE */
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.8s, transform 0.8s; }
+  .fade-up.visible { opacity: 1; transform: none; }
+
+  /* WhatsApp floating */
+  .wa-float {
+    position: fixed; right: 22px; bottom: 22px; z-index: 90;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #25D366; color: white;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; box-shadow: 0 10px 30px rgba(37, 211, 102, 0.35);
+    transition: transform 0.2s;
+  }
+  .wa-float:hover { transform: translateY(-3px); }
+</style>
+</head>
+<body>
+
+<nav class="main-nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="index.html#inicio" class="logo"><img src="assets/serral-logo-white.png" alt="SERRAL" /></a>
+    <ul class="nav-links">
+      <li><a href="index.html#inicio">Início</a></li>
+      <li><a href="Sobre.html">Quem Somos</a></li>
+      <li><a href="Servicos.html" class="active">Serviços</a></li>
+      <li><a href="Portfolio.html">Projetos</a></li>
+      <li><a href="index.html#contacto">Contacto</a></li>
+    </ul>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+      <span class="bars"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-head">
+    <a href="index.html#inicio" class="logo"><img src="assets/serral-logo-white.png" alt="SERRAL" /></a>
+    <button class="mobile-menu-close" id="menuClose" aria-label="Fechar menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <ul>
+    <li><a class="mlink" href="index.html#inicio">Início</a></li>
+    <li><a class="mlink" href="Sobre.html">Quem Somos</a></li>
+    <li><a class="mlink active" href="Servicos.html">Serviços</a></li>
+    <li><a class="mlink" href="Portfolio.html">Projetos</a></li>
+    <li><a class="mlink" href="index.html#contacto">Contacto</a></li>
+  </ul>
+  <div class="mcta">
+    <a class="primary" href="index.html#contacto">Pedir Orçamento</a>
+    <a class="ghost" href="https://wa.me/244928124079?text=Ol%C3%A1%20Serral%2C%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="svc-hero">
+  <div class="container svc-hero-inner fade-up">
+    <span class="eyebrow">Nossas Especialidades</span>
+    <h1>Três materiais.<br/>Uma só <em>assinatura.</em></h1>
+    <p class="lede">
+      Alumínio, ferro e aço inoxidável — fabricados, acabados e instalados por uma única equipa, sob o mesmo controlo de qualidade. Cada detalhe é pensado para durar e para valorizar a sua obra.
+    </p>
+    <div class="jump">
+      <a href="#aluminio"><span class="dot"></span>01 · Alumínio</a>
+      <a href="#ferro"><span class="dot"></span>02 · Ferro</a>
+      <a href="#inox"><span class="dot"></span>03 · Aço Inoxidável</a>
+    </div>
+  </div>
+</section>
+
+<!-- 01. ALUMÍNIO -->
+<section class="spec-band" id="aluminio">
+  <div class="container spec-grid">
+    <div class="spec-copy fade-up">
+      <span class="spec-num">01</span>
+      <span class="spec-kicker">Serralharia de Alumínio</span>
+      <h2 class="spec-title">A moldura perfeita para a sua arquitetura.</h2>
+      <p class="spec-tag">Não instalamos apenas janelas — entregamos <em>sistemas de vedação e estética.</em></p>
+      <p class="spec-desc">
+        Trabalhamos com perfis de alta qualidade para garantir que o ruído e o calor de Luanda ficam do lado de fora, enquanto o design minimalista valoriza o interior. Caixilharia calibrada ao milímetro, ferragens europeias e acabamento lacado sob a nossa supervisão.
+      </p>
+      <div class="spec-meta">
+        <div class="spec-meta-row">
+          <div class="k">Destaque</div>
+          <div class="v">Fachadas envidraçadas, portas de correr de grandes dimensões e janelas com <strong>corte térmico</strong>.</div>
+        </div>
+        <div class="spec-meta-row">
+          <div class="k">O valor</div>
+          <div class="v">Estética de luxo com durabilidade extrema.</div>
+        </div>
+      </div>
+    </div>
+    <div class="spec-media fade-up">
+      <img src="assets/services/caixilharia-por-sol.png" alt="Caixilharia de alumínio — fachada em Luanda" />
+      <div class="spec-media-caption">
+        <span class="tag">Alumínio · Corte térmico</span>
+        <span class="sig">Obra residencial · Luanda</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02. FERRO -->
+<section class="spec-band alt reverse" id="ferro">
+  <div class="container spec-grid">
+    <div class="spec-copy fade-up">
+      <span class="spec-num">02</span>
+      <span class="spec-kicker">Serralharia de Ferro</span>
+      <h2 class="spec-title">A força que sustenta a sua visão.</h2>
+      <p class="spec-tag">Onde a <em>engenharia bruta</em> encontra o acabamento refinado.</p>
+      <p class="spec-desc">
+        Executamos desde a estrutura metálica que sustenta o projeto até portões e escadarias monumentais. O nosso ferro não é apenas "soldado" — é trabalhado com rigor técnico, para que a estrutura seja tão bela quanto robusta.
+      </p>
+      <div class="spec-meta">
+        <div class="spec-meta-row">
+          <div class="k">Destaque</div>
+          <div class="v">Estruturas metálicas, <strong>portões de alta segurança</strong> e escadas de design industrial.</div>
+        </div>
+        <div class="spec-meta-row">
+          <div class="k">O valor</div>
+          <div class="v">Segurança inabalável e leitura real de obra.</div>
+        </div>
+      </div>
+    </div>
+    <div class="spec-media fade-up">
+      <img src="assets/services/ferro-escada-suspensa.png" alt="Estrutura metálica — escada de design industrial" />
+      <div class="spec-media-caption">
+        <span class="tag">Ferro · Estrutura</span>
+        <span class="sig">Escada de autor · Luanda</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03. INOX -->
+<section class="spec-band" id="inox">
+  <div class="container spec-grid">
+    <div class="spec-copy fade-up">
+      <span class="spec-num">03</span>
+      <span class="spec-kicker">Aço Inoxidável &amp; Corrimãos</span>
+      <h2 class="spec-title">O detalhe que comunica prestígio.</h2>
+      <p class="spec-tag">O Inox é a <em>assinatura</em> de uma obra bem acabada.</p>
+      <p class="spec-desc">
+        Somos especialistas em guardas e corrimãos que unem segurança e sofisticação. Com acabamento polido ou escovado, o nosso inox é resistente à corrosão e mantém o brilho que o seu imóvel merece — até junto ao mar.
+      </p>
+      <div class="spec-meta">
+        <div class="spec-meta-row">
+          <div class="k">Destaque</div>
+          <div class="v">Corrimãos para escadarias de luxo, <strong>guardas de varanda</strong> e acabamentos decorativos em inox.</div>
+        </div>
+        <div class="spec-meta-row">
+          <div class="k">O valor</div>
+          <div class="v">Higiene, modernidade e o toque final de uma obra premium.</div>
+        </div>
+      </div>
+    </div>
+    <div class="spec-media fade-up">
+      <img src="assets/portfolio/guarda-inox-marmore-1.jpg" alt="Guarda em aço inoxidável sobre escadaria de mármore" />
+      <div class="spec-media-caption">
+        <span class="tag">Inox · Polido</span>
+        <span class="sig">Escadaria de mármore · Luanda</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY SERRAL -->
+<section class="why-band">
+  <div class="container">
+    <div class="why-head fade-up">
+      <span class="eyebrow">A vantagem Serral</span>
+      <h2 class="section-h">Porque a <em>Serral</em><br/>para estes serviços?</h2>
+      <p class="why-lede">
+        Em vez de contratar três empresas diferentes e lidar com problemas de comunicação, na Serral você tem uma solução única — produção, acabamento e montagem sob o mesmo telhado.
+      </p>
+    </div>
+
+    <div class="pilares">
+      <div class="pilar fade-up">
+        <div class="pilar-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7l9-4 9 4-9 4-9-4z"/>
+            <path d="M3 12l9 4 9-4"/>
+            <path d="M3 17l9 4 9-4"/>
+          </svg>
+        </div>
+        <h3 class="pilar-t">Produção integrada</h3>
+        <p class="pilar-d">
+          Alumínio, ferro e inox saem do mesmo galpão, sob o mesmo controlo de qualidade. Sem terceirizações, sem perda de rigor.
+        </p>
+      </div>
+      <div class="pilar fade-up">
+        <div class="pilar-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3v18M3 12h18"/>
+          </svg>
+        </div>
+        <h3 class="pilar-t">Harmonia estética</h3>
+        <p class="pilar-d">
+          Garantimos que o acabamento do corrimão em inox combina perfeitamente com a caixilharia de alumínio — cor, textura e proporção afinadas.
+        </p>
+      </div>
+      <div class="pilar fade-up">
+        <div class="pilar-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 7L9 18l-5-5"/>
+          </svg>
+        </div>
+        <h3 class="pilar-t">Montagem sem conflitos</h3>
+        <p class="pilar-d">
+          A nossa equipa própria instala tudo, garantindo que um serviço não danifica o outro. Uma só responsabilidade, um só interlocutor.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <div class="cta-inner fade-up">
+    <span class="eyebrow">Pronto para o seu projeto?</span>
+    <h2 class="cta-h">Um só interlocutor.<br/><em>Três especialidades.</em></h2>
+    <p class="cta-sub">
+      Peça um levantamento técnico gratuito. Visitamos a sua obra, medimos no local e entregamos proposta em 48 horas.
+    </p>
+    <div class="cta-btns">
+      <a href="index.html#contacto" class="btn-primary">Pedir Orçamento →</a>
+      <a href="Portfolio.html" class="btn-ghost">Ver Portfólio</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>© 2026 <strong style="color: var(--text); font-style: italic;">SERRAL</strong>. Todos os direitos reservados.</div>
+    <div class="footer-tag">Não é alumínio. É superioridade.</div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/244928124079?text=Ol%C3%A1%20Serral%2C%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  (function(){
+    const nav = document.getElementById('mainNav');
+    let lastY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y > 100 && y > lastY) nav.classList.add('nav-hidden');
+      else nav.classList.remove('nav-hidden');
+      lastY = y;
+    });
+    const t = document.getElementById('menuToggle');
+    const c = document.getElementById('menuClose');
+    const m = document.getElementById('mobileMenu');
+    if (!t || !m) return;
+    const open = () => { m.classList.add('open'); t.classList.add('is-open'); document.body.style.overflow='hidden'; };
+    const close = () => { m.classList.remove('open'); t.classList.remove('is-open'); document.body.style.overflow=''; };
+    t.addEventListener('click', () => { m.classList.contains('open') ? close() : open(); });
+    c && c.addEventListener('click', close);
+    m.querySelectorAll('.mlink').forEach(a => { const x = a.textContent.trim(); a.innerHTML = '<span class="mlink-orig">' + x + '</span><span class="mlink-clone">' + x + '</span>'; });
+    m.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+  })();
+
+  (function(){
+    const els = document.querySelectorAll('.fade-up');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+  })();
+</script>
+<script src="assets/exit-popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Gerar vídeo SERRAL — Manifesto</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;}
+  body{margin:0;background:#0a0a0c;color:#f5f5f6;font-family:'Inter',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:32px 20px;gap:24px;}
+  h1{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:900;letter-spacing:-0.01em;margin:0;text-transform:uppercase;}
+  .sub{color:#a1a1aa;font-size:14px;margin:0;text-align:center;max-width:560px;line-height:1.5;}
+  .stage{position:relative;width:min(900px,100%);aspect-ratio:16/10;background:#000;border-radius:16px;overflow:hidden;border:1px solid rgba(242,106,31,0.3);box-shadow:0 30px 80px rgba(0,0,0,0.6);}
+  video,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+  video{visibility:hidden;}
+  .controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+  button{padding:14px 24px;background:#f26a1f;color:#fff;border:none;border-radius:10px;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:background .2s, transform .15s;box-shadow:0 8px 24px rgba(242,106,31,0.32);}
+  button:hover{background:#ff7a2e;transform:translateY(-1px);}
+  button:disabled{background:#3f3f46;color:#71717a;cursor:not-allowed;box-shadow:none;transform:none;}
+  button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.2);color:#f5f5f6;box-shadow:none;}
+  button.ghost:hover{border-color:#f26a1f;color:#f26a1f;background:transparent;}
+  .status{font-size:13px;color:#a1a1aa;font-family:'Inter',sans-serif;min-height:20px;text-align:center;}
+  .status.ok{color:#22c55e;}
+  .status.err{color:#ef4444;}
+  .progress{width:min(900px,100%);height:6px;background:rgba(255,255,255,0.08);border-radius:100px;overflow:hidden;}
+  .progress-bar{height:100%;background:linear-gradient(90deg,#f26a1f,#ff8a4f);width:0%;transition:width .15s linear;}
+  .download-link{display:none;}
+  .download-link.show{display:inline-block;}
+</style>
+</head>
+<body>
+
+<h1>Gerador de vídeo · Manifesto SERRAL</h1>
+<p class="sub">Carrega "Gravar vídeo" para gerar uma versão do mp4 com o texto animado já incorporado. O processo demora o tempo do vídeo (~10s). No fim, clica "Descarregar".</p>
+
+<div class="stage">
+  <video id="video" src="assets/videos/superioridade.mp4" muted playsinline preload="auto"></video>
+  <canvas id="canvas" width="1280" height="800"></canvas>
+</div>
+
+<div class="progress"><div class="progress-bar" id="progress"></div></div>
+<div class="status" id="status">Pronto.</div>
+
+<div class="controls">
+  <button id="preview-btn">▶ Pré-visualizar</button>
+  <button id="record-btn">● Gravar vídeo</button>
+  <a id="download" class="download-link" download="serral-manifesto.webm"><button class="ghost">⬇ Descarregar</button></a>
+</div>
+
+<script>
+(function() {
+  var video = document.getElementById('video');
+  var canvas = document.getElementById('canvas');
+  var ctx = canvas.getContext('2d');
+  var statusEl = document.getElementById('status');
+  var progressEl = document.getElementById('progress');
+  var previewBtn = document.getElementById('preview-btn');
+  var recordBtn = document.getElementById('record-btn');
+  var downloadLink = document.getElementById('download');
+
+  var W = canvas.width;
+  var H = canvas.height;
+
+  // Easing
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+
+  // Renderiza um frame
+  function drawFrame(t) {
+    // Vídeo
+    ctx.drawImage(video, 0, 0, W, H);
+
+    // Gradient sobre o vídeo (escurecer parte de baixo)
+    var grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, 'rgba(0,0,0,0.20)');
+    grad.addColorStop(0.30, 'rgba(0,0,0,0.05)');
+    grad.addColorStop(0.75, 'rgba(0,0,0,0.55)');
+    grad.addColorStop(1, 'rgba(0,0,0,0.90)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // === Texto overlay ===
+    // Layout: padding 60px do fundo
+    var padX = 60;
+    var baseY = H - 60;
+
+    // Brand "SERRAL" grande no topo
+    var brandOpacity = Math.min(1, Math.max(0, (t - 0.2) / 0.5));
+    var brandY = H - 280 + (1 - easeOut(brandOpacity)) * 8;
+    ctx.globalAlpha = brandOpacity;
+    ctx.font = '700 36px "Barlow Condensed", sans-serif';
+    ctx.fillStyle = '#f26a1f';
+    ctx.textBaseline = 'middle';
+    // Letter-spacing manual: desenhar letra a letra
+    var brandText = 'SERRAL';
+    var letterSpacing = 14;
+    var bx = padX;
+    for (var bi = 0; bi < brandText.length; bi++) {
+      ctx.fillText(brandText[bi], bx, brandY);
+      bx += ctx.measureText(brandText[bi]).width + letterSpacing;
+    }
+    ctx.globalAlpha = 1;
+
+    // Headline em 3 linhas
+    var lineHeight = 70;
+    var headlineY = H - 230;
+    var lines = [
+      { prefix: 'Não é ', strike: 'alumínio.', delay: 0.5, strikeColor: '#a1a1aa' },
+      { prefix: 'Não é ', strike: 'ferro.',    delay: 1.1, strikeColor: '#a1a1aa' },
+      { prefix: 'É ',     flame:  'superioridade.', delay: 1.7 }
+    ];
+
+    ctx.font = '900 italic 76px "Barlow Condensed", sans-serif';
+    ctx.textBaseline = 'alphabetic';
+
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      var lineT = (t - line.delay) / 0.55;
+      var lineOp = Math.min(1, Math.max(0, lineT));
+      if (lineOp <= 0) continue;
+      var ease = easeOut(lineOp);
+      var yOffset = (1 - ease) * 14;
+      var y = headlineY + i * lineHeight - yOffset;
+
+      ctx.globalAlpha = lineOp;
+
+      // Prefixo "Não é " / "É " em branco
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 76px "Barlow Condensed", sans-serif';
+      var prefixW = ctx.measureText(line.prefix.toUpperCase()).width;
+      ctx.fillText(line.prefix.toUpperCase(), padX, y);
+
+      if (line.strike) {
+        // Palavra a riscar (em itálico)
+        ctx.font = '900 italic 76px "Barlow Condensed", sans-serif';
+        ctx.fillStyle = line.strikeColor;
+        var strikeText = line.strike.toUpperCase();
+        ctx.fillText(strikeText, padX + prefixW, y);
+        var strikeW = ctx.measureText(strikeText).width;
+
+        // Animar a linha de strike — começa 0.5s depois da linha aparecer
+        var strikeT = (t - line.delay - 0.5) / 0.6;
+        var strikeProgress = Math.min(1, Math.max(0, strikeT));
+        if (strikeProgress > 0) {
+          ctx.fillStyle = '#f26a1f';
+          var strikeY = y - 22; // meio do texto
+          var strikeStartX = padX + prefixW - 4;
+          var strikeMaxW = strikeW + 8;
+          ctx.fillRect(strikeStartX, strikeY, strikeMaxW * easeOut(strikeProgress), 4);
+        }
+      }
+
+      if (line.flame) {
+        // Palavra "superioridade" — laranja com glow
+        ctx.font = '900 italic 76px "Barlow Condensed", sans-serif';
+        ctx.fillStyle = '#f26a1f';
+        ctx.shadowColor = 'rgba(242,106,31,0.6)';
+        ctx.shadowBlur = 30;
+        ctx.fillText(line.flame.toUpperCase(), padX + prefixW, y);
+        ctx.shadowBlur = 0;
+      }
+
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  // === Pré-visualizar ===
+  var previewing = false;
+  var rafId = null;
+  function previewLoop() {
+    if (!previewing) return;
+    drawFrame(video.currentTime);
+    rafId = requestAnimationFrame(previewLoop);
+  }
+
+  previewBtn.addEventListener('click', function() {
+    if (previewing) {
+      previewing = false;
+      video.pause();
+      cancelAnimationFrame(rafId);
+      previewBtn.textContent = '▶ Pré-visualizar';
+      return;
+    }
+    previewing = true;
+    video.currentTime = 0;
+    video.play().then(function() {
+      previewBtn.textContent = '⏸ Parar';
+      previewLoop();
+    }).catch(function(e){
+      statusEl.textContent = 'Erro a iniciar vídeo: ' + e.message;
+      statusEl.className = 'status err';
+    });
+  });
+
+  video.addEventListener('ended', function() {
+    if (previewing) {
+      previewing = false;
+      cancelAnimationFrame(rafId);
+      previewBtn.textContent = '▶ Pré-visualizar';
+    }
+  });
+
+  // === Gravar ===
+  recordBtn.addEventListener('click', function() {
+    if (!video.duration || isNaN(video.duration)) {
+      statusEl.textContent = 'A aguardar metadados do vídeo...';
+      statusEl.className = 'status';
+      video.addEventListener('loadedmetadata', startRecording, { once: true });
+      video.load();
+      return;
+    }
+    startRecording();
+  });
+
+  function startRecording() {
+    recordBtn.disabled = true;
+    previewBtn.disabled = true;
+    downloadLink.classList.remove('show');
+    statusEl.textContent = 'A iniciar gravação...';
+    statusEl.className = 'status';
+
+    var stream = canvas.captureStream(30);
+    var mimeTypes = [
+      'video/webm;codecs=vp9',
+      'video/webm;codecs=vp8',
+      'video/webm'
+    ];
+    var mimeType = mimeTypes.find(function(m) { return MediaRecorder.isTypeSupported(m); });
+    if (!mimeType) {
+      statusEl.textContent = 'Browser não suporta gravação de vídeo.';
+      statusEl.className = 'status err';
+      recordBtn.disabled = false;
+      previewBtn.disabled = false;
+      return;
+    }
+
+    var chunks = [];
+    var recorder = new MediaRecorder(stream, { mimeType: mimeType, videoBitsPerSecond: 6000000 });
+    recorder.ondataavailable = function(e) { if (e.data.size > 0) chunks.push(e.data); };
+    recorder.onstop = function() {
+      var blob = new Blob(chunks, { type: mimeType });
+      var url = URL.createObjectURL(blob);
+      downloadLink.href = url;
+      downloadLink.classList.add('show');
+      statusEl.textContent = '✓ Vídeo pronto. Clica "Descarregar" para guardar (formato .webm).';
+      statusEl.className = 'status ok';
+      recordBtn.disabled = false;
+      previewBtn.disabled = false;
+      progressEl.style.width = '100%';
+    };
+
+    video.currentTime = 0;
+    video.play().then(function() {
+      recorder.start();
+      statusEl.textContent = 'A gravar... aguarda até ao fim do vídeo.';
+
+      function recordLoop() {
+        if (video.ended || video.paused) {
+          recorder.stop();
+          return;
+        }
+        drawFrame(video.currentTime);
+        var pct = (video.currentTime / video.duration) * 100;
+        progressEl.style.width = pct + '%';
+        requestAnimationFrame(recordLoop);
+      }
+      recordLoop();
+    }).catch(function(e) {
+      statusEl.textContent = 'Erro: ' + e.message;
+      statusEl.className = 'status err';
+      recordBtn.disabled = false;
+      previewBtn.disabled = false;
+    });
+  }
+
+  // Desenhar primeiro frame quando o vídeo carregar
+  video.addEventListener('loadeddata', function() {
+    video.currentTime = 0.1;
+  });
+  video.addEventListener('seeked', function() {
+    drawFrame(video.currentTime);
+  });
+})();
+</script>
+
+</body>
+</html>

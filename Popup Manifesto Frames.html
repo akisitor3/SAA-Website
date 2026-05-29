@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Popup Manifesto · Frames</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;}
+body{margin:0;background:#08080a;color:#f5f5f6;font-family:'Inter',sans-serif;padding:48px 24px;}
+.page-head{max-width:1200px;margin:0 auto 40px;}
+.page-head h1{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:900;margin:0 0 8px;text-transform:uppercase;letter-spacing:-0.01em;}
+.page-head p{color:#a1a1aa;font-size:15px;line-height:1.55;margin:0;max-width:640px;}
+.frames{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:48px;}
+.frame{background:#0a0a0c;border:1px solid rgba(242,106,31,0.3);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.6);}
+.frame-label{padding:14px 20px;background:rgba(242,106,31,0.08);border-bottom:1px solid rgba(242,106,31,0.2);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#f26a1f;}
+
+/* Replica do popup */
+.modal{display:grid;grid-template-columns:1.15fr 0.85fr;}
+.video-side{position:relative;background:linear-gradient(135deg,#1a1410 0%,#0a0a0c 100%);min-height:560px;overflow:hidden;}
+.video-side::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 60%, rgba(242,106,31,0.15) 0%, transparent 60%), radial-gradient(ellipse at 70% 30%, rgba(255,150,80,0.08) 0%, transparent 50%);}
+.video-side::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.2) 0%,rgba(0,0,0,0.05) 30%,rgba(0,0,0,0.55) 75%,rgba(0,0,0,0.9) 100%);}
+.video-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.08);font-family:'Barlow Condensed',sans-serif;font-size:120px;font-weight:900;letter-spacing:0.1em;text-transform:uppercase;user-select:none;}
+.video-bg svg{width:50%;height:auto;opacity:0.4;}
+
+.overlay{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:44px 40px 40px;color:#fff;font-family:'Barlow Condensed',sans-serif;}
+.tag{display:block;font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:700;letter-spacing:0.42em;text-transform:uppercase;color:#f26a1f;margin-bottom:18px;}
+.headline{font-size:46px;font-weight:900;line-height:0.98;letter-spacing:-0.01em;margin:0;text-transform:uppercase;}
+.headline span{display:block;}
+.strike{position:relative;color:#a1a1aa;font-style:italic;}
+.strike-line::after{content:"";position:absolute;left:-2%;right:-2%;top:52%;height:3px;background:#f26a1f;}
+.flame{color:#f26a1f;font-style:italic;text-shadow:0 0 30px rgba(242,106,31,0.5);}
+
+/* Estados de visibilidade por frame */
+.f1 .tag{opacity:1;}
+.f1 .l1, .f1 .l2, .f1 .l3{opacity:0;}
+
+.f2 .tag{opacity:1;}
+.f2 .l1{opacity:1;}
+.f2 .l1 .strike-line::after{transform:scaleX(1);}
+.f2 .l2{opacity:1;}
+.f2 .l3{opacity:0;}
+
+.f3 .tag{opacity:1;}
+.f3 .l1{opacity:1;}
+.f3 .l1 .strike-line::after{transform:scaleX(1);}
+.f3 .l2{opacity:1;}
+.f3 .l2 .strike-line::after{transform:scaleX(1);}
+.f3 .l3{opacity:1;}
+.headline span{transition:none;}
+
+/* Lado direito - formulário */
+.form-side{padding:48px 42px;display:flex;flex-direction:column;gap:14px;background:#0a0a0c;}
+.form-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#f26a1f;}
+.form-title{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;line-height:1.05;margin:0;color:#f5f5f6;text-transform:uppercase;letter-spacing:-0.005em;}
+.form-sub{font-size:13.5px;line-height:1.5;color:#a1a1aa;margin:0 0 6px;}
+.input{width:100%;padding:13px 14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#71717a;font-size:14px;}
+.row{display:grid;grid-template-columns:90px 1fr;gap:8px;}
+.flag{display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:10px;font-size:13px;color:#f5f5f6;font-weight:600;}
+.submit{margin-top:6px;padding:15px 20px;background:#f26a1f;color:#fff;border:none;border-radius:10px;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;}
+.fineprint{font-size:11px;color:#71717a;text-align:center;margin:2px 0 0;}
+.close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,0.18);background:rgba(0,0,0,0.7);color:#e5e5e6;display:flex;align-items:center;justify-content:center;font-size:18px;}
+
+@media(max-width:880px){.modal{grid-template-columns:1fr;} .video-side{min-height:340px;} .headline{font-size:32px;}}
+</style>
+</head>
+<body>
+
+<div class="page-head">
+  <h1>Popup Manifesto · 3 momentos da animação</h1>
+  <p>Três frames-chave do popup que aparece a 85% do scroll nas páginas <strong style="color:#f5f5f6;">Início</strong> e <strong style="color:#f5f5f6;">Projetos</strong>. Cada linha aparece com fade-in, depois a linha laranja risca a palavra antes da seguinte aparecer. A última frase ("É superioridade.") tem glow laranja a destacar.</p>
+</div>
+
+<div class="frames">
+
+  <!-- Frame 1: tag visível, headline ainda escondida -->
+  <div class="frame">
+    <div class="frame-label">Momento 1 · 0,3s — Eyebrow aparece</div>
+    <div class="modal" style="position:relative;">
+      <div class="video-side f1">
+        <div class="video-bg">
+          <svg viewBox="0 0 200 80" fill="currentColor"><text x="50%" y="60%" text-anchor="middle" font-family="Barlow Condensed" font-weight="900" font-size="60" fill="rgba(255,255,255,0.06)">SERRAL</text></svg>
+        </div>
+        <div class="overlay">
+          <div class="tag">SERRAL</div>
+          <h2 class="headline">
+            <span class="l1">Não é <i class="strike strike-line">alumínio.</i></span>
+            <span class="l2">Não é <i class="strike strike-line">ferro.</i></span>
+            <span class="l3">É <i class="flame">superioridade.</i></span>
+          </h2>
+        </div>
+      </div>
+      <div class="form-side">
+        <button class="close">✕</button>
+        <span class="form-eyebrow">Pedir orçamento</span>
+        <h3 class="form-title">Vamos construir<br>algo superior.</h3>
+        <p class="form-sub">Conte-nos sobre o seu projeto. Resposta técnica em 48 horas.</p>
+        <input class="input" placeholder="Nome completo">
+        <input class="input" placeholder="Email">
+        <div class="row"><div class="flag"><span>🇦🇴</span><span>+244</span></div><input class="input" placeholder="900 000 000"></div>
+        <input class="input" placeholder="Tipo de serviço ▾">
+        <input class="input" placeholder="Descreva o seu projeto (opcional)" style="min-height:60px;">
+        <button class="submit">Enviar pedido →</button>
+        <p class="fineprint">Sem compromisso · Resposta em 48h</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Frame 2: linhas 1 e 2 visíveis, com strikes -->
+  <div class="frame">
+    <div class="frame-label">Momento 2 · 1,6s — "Não é alumínio. Não é ferro." (riscadas)</div>
+    <div class="modal" style="position:relative;">
+      <div class="video-side f2">
+        <div class="video-bg">
+          <svg viewBox="0 0 200 80" fill="currentColor"><text x="50%" y="60%" text-anchor="middle" font-family="Barlow Condensed" font-weight="900" font-size="60" fill="rgba(255,255,255,0.06)">SERRAL</text></svg>
+        </div>
+        <div class="overlay">
+          <div class="tag">SERRAL</div>
+          <h2 class="headline">
+            <span class="l1">Não é <i class="strike strike-line">alumínio.</i></span>
+            <span class="l2">Não é <i class="strike strike-line">ferro.</i></span>
+            <span class="l3">É <i class="flame">superioridade.</i></span>
+          </h2>
+        </div>
+      </div>
+      <div class="form-side">
+        <button class="close">✕</button>
+        <span class="form-eyebrow">Pedir orçamento</span>
+        <h3 class="form-title">Vamos construir<br>algo superior.</h3>
+        <p class="form-sub">Conte-nos sobre o seu projeto. Resposta técnica em 48 horas.</p>
+        <input class="input" placeholder="Nome completo">
+        <input class="input" placeholder="Email">
+        <div class="row"><div class="flag"><span>🇦🇴</span><span>+244</span></div><input class="input" placeholder="900 000 000"></div>
+        <input class="input" placeholder="Tipo de serviço ▾">
+        <input class="input" placeholder="Descreva o seu projeto (opcional)" style="min-height:60px;">
+        <button class="submit">Enviar pedido →</button>
+        <p class="fineprint">Sem compromisso · Resposta em 48h</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Frame 3: tudo visível -->
+  <div class="frame">
+    <div class="frame-label">Momento 3 · 2,3s — "É superioridade." (glow laranja)</div>
+    <div class="modal" style="position:relative;">
+      <div class="video-side f3">
+        <div class="video-bg">
+          <svg viewBox="0 0 200 80" fill="currentColor"><text x="50%" y="60%" text-anchor="middle" font-family="Barlow Condensed" font-weight="900" font-size="60" fill="rgba(255,255,255,0.06)">SERRAL</text></svg>
+        </div>
+        <div class="overlay">
+          <div class="tag">SERRAL</div>
+          <h2 class="headline">
+            <span class="l1">Não é <i class="strike strike-line">alumínio.</i></span>
+            <span class="l2">Não é <i class="strike strike-line">ferro.</i></span>
+            <span class="l3">É <i class="flame">superioridade.</i></span>
+          </h2>
+        </div>
+      </div>
+      <div class="form-side">
+        <button class="close">✕</button>
+        <span class="form-eyebrow">Pedir orçamento</span>
+        <h3 class="form-title">Vamos construir<br>algo superior.</h3>
+        <p class="form-sub">Conte-nos sobre o seu projeto. Resposta técnica em 48 horas.</p>
+        <input class="input" placeholder="Nome completo">
+        <input class="input" placeholder="Email">
+        <div class="row"><div class="flag"><span>🇦🇴</span><span>+244</span></div><input class="input" placeholder="900 000 000"></div>
+        <input class="input" placeholder="Tipo de serviço ▾">
+        <input class="input" placeholder="Descreva o seu projeto (opcional)" style="min-height:60px;">
+        <button class="submit">Enviar pedido →</button>
+        <p class="fineprint">Sem compromisso · Resposta em 48h</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div style="max-width:1200px;margin:48px auto 0;padding:24px;background:rgba(242,106,31,0.06);border:1px solid rgba(242,106,31,0.25);border-radius:14px;">
+  <p style="margin:0;color:#a1a1aa;font-size:13.5px;line-height:1.6;">
+    <strong style="color:#f26a1f;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.1em;text-transform:uppercase;">Nota:</strong>
+    Estes mockups mostram o estado dos textos. No site real, este painel da esquerda contém o <strong style="color:#f5f5f6;">vídeo da equipa em obra a tocar em loop</strong> por trás das letras. Aqui usei um placeholder porque os screenshots automáticos não capturam vídeos.
+  </p>
+</div>
+
+</body>
+</html>

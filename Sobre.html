@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SERRAL — Sobre Nós</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+  :root {
+    --bg: #09090b;
+    --base: #111114;
+    --card: #18181b;
+    --text: #f8fafc;
+    --muted: #a1a1aa;
+    --muted2: #71717a;
+    --border: rgba(255,255,255,0.08);
+    --accent: #fbbf24;
+    --accent2: #fcd34d;
+  }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Barlow', system-ui, sans-serif;
+    font-size: 16px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  .container { max-width: 1440px; margin: 0 auto; }
+
+  /* NAV */
+  nav.main-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(9,9,11,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transform: translateY(0);
+    transition: transform 0.35s cubic-bezier(.4,.0,.2,1);
+  }
+  nav.main-nav.nav-hidden { transform: translateY(-100%); }
+  .nav-inner {
+    max-width: 1440px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 24px;
+    position: relative;
+    min-height: 96px;
+  }
+  @media (min-width: 1024px) { .nav-inner { padding: 24px 40px; min-height: 120px; } }
+  .logo {
+    display: inline-flex; align-items: center; text-decoration: none;
+    position: absolute; left: 24px; top: 50%; transform: translateY(-50%); z-index: 2;
+  }
+  @media (min-width: 1024px) { .logo { left: 40px; } }
+  .logo img { height: 130px; width: auto; display: block; }
+  @media (min-width: 1024px) { .logo img { height: 170px; } }
+  .nav-links { display: none; gap: 32px; list-style: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  @media (min-width: 768px) { .nav-links { display: flex; } }
+  .nav-links a {
+    font-size: 14px; text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--text); text-decoration: none;
+    transition: color 0.2s; font-weight: 600;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+  .btn-nav {
+    background: var(--text); color: #000;
+    border: none; padding: 12px 20px;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; font-weight: 700;
+    cursor: pointer; border-radius: 100px;
+    transition: transform 0.2s;
+    text-decoration: none;
+  }
+  .btn-nav:hover { transform: translateY(-1px); }
+  @media (max-width: 767px) { .btn-nav { display: none; } }
+  .menu-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px;
+    background: transparent; border: 1px solid var(--border);
+    border-radius: 8px; cursor: pointer;
+    color: var(--text);
+    position: relative; z-index: 250;
+    margin-left: auto;
+  }
+  .menu-toggle .bars { position: relative; width: 22px; height: 16px; }
+  .menu-toggle .bars span { position: absolute; left: 0; right: 0; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.3s ease, top 0.3s ease, opacity 0.2s ease; }
+  .menu-toggle .bars span:nth-child(1) { top: 0; }
+  .menu-toggle .bars span:nth-child(2) { top: 7px; }
+  .menu-toggle .bars span:nth-child(3) { top: 14px; }
+  .menu-toggle.is-open .bars span:nth-child(1) { top: 7px; transform: rotate(45deg); }
+  .menu-toggle.is-open .bars span:nth-child(2) { opacity: 0; }
+  .menu-toggle.is-open .bars span:nth-child(3) { top: 7px; transform: rotate(-45deg); }
+  .nav-links { display: none !important; }
+
+  .mobile-menu {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(9,9,11,0.98);
+    backdrop-filter: blur(20px);
+    display: flex; flex-direction: column;
+    padding: 24px;
+    opacity: 0; transform: scale(1.04);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.4,.0,.2,1), visibility 0s 0.8s;
+    visibility: hidden;
+  }
+  .mobile-menu.open { opacity: 1; transform: scale(1); visibility: visible; transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.4,.0,.2,1), visibility 0s; }
+  body:has(.mobile-menu.open) nav.main-nav { display: none; }
+  .mobile-menu ul { flex: 1; justify-content: center; align-items: center; text-align: center; }
+  .mobile-menu .mlink { opacity: 0; transform: translateY(20px); transition: opacity 0.25s ease, transform 0.25s ease; overflow: hidden; position: relative; line-height: 1.05; display: block; }
+  .mobile-menu .mlink-orig, .mobile-menu .mlink-clone { display: block; transition: transform 0.25s cubic-bezier(.4,0,.2,1); }
+  .mobile-menu .mlink-clone { position: absolute; top: 100%; left: 0; width: 100%; color: var(--accent); }
+  .mobile-menu .mlink:hover .mlink-orig, .mobile-menu .mlink:hover .mlink-clone, .mobile-menu .mlink:focus .mlink-orig, .mobile-menu .mlink:focus .mlink-clone { transform: translateY(-100%); }
+  .mobile-menu.open .mlink { opacity: 1; transform: translateY(0); }
+  .mobile-menu.open li:nth-child(1) .mlink { transition-delay: 0.04s; }
+  .mobile-menu.open li:nth-child(2) .mlink { transition-delay: 0.08s; }
+  .mobile-menu.open li:nth-child(3) .mlink { transition-delay: 0.12s; }
+  .mobile-menu.open li:nth-child(4) .mlink { transition-delay: 0.16s; }
+  .mobile-menu.open li:nth-child(5) .mlink { transition-delay: 0.20s; }
+  @media (min-width: 768px) { .mobile-menu .mlink { transition: opacity 0.5s ease, transform 0.5s ease; } .mobile-menu .mlink-orig, .mobile-menu .mlink-clone { transition: transform 0.5s cubic-bezier(.4,0,.2,1); } .mobile-menu.open li:nth-child(1) .mlink { transition-delay: 0.1s; } .mobile-menu.open li:nth-child(2) .mlink { transition-delay: 0.2s; } .mobile-menu.open li:nth-child(3) .mlink { transition-delay: 0.3s; } .mobile-menu.open li:nth-child(4) .mlink { transition-delay: 0.4s; } .mobile-menu.open li:nth-child(5) .mlink { transition-delay: 0.5s; } }
+  .mobile-menu-head { display: flex; align-items: center; justify-content: flex-end; margin-bottom: 48px; }
+  .mobile-menu .logo { display: none !important; }
+  .mobile-menu-close {
+    width: 44px; height: 44px;
+    background: transparent; border: 1px solid var(--border);
+    border-radius: 8px; cursor: pointer; color: var(--text);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .mobile-menu a.mlink {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 40px; font-weight: 700; letter-spacing: -0.01em;
+    color: var(--text); text-decoration: none;
+    padding: 12px 0; display: block;
+    border-bottom: 1px solid var(--border);
+    text-transform: uppercase;
+  }
+  .mobile-menu a.mlink.active { color: var(--accent); }
+  .mobile-menu .mcta { margin-top: auto; padding-top: 32px; display: flex; flex-direction: column; gap: 12px; }
+  .mobile-menu .mcta a {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 16px 20px; border-radius: 100px;
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 700;
+    text-decoration: none;
+  }
+  .mobile-menu .mcta .primary { background: var(--text); color: #000; }
+  .mobile-menu .mcta .ghost { border: 1px solid var(--border); color: var(--text); }
+
+  /* TYPE */
+  .eyebrow {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; font-weight: 700;
+    letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--accent);
+    padding: 6px 12px;
+    border: 1px solid rgba(251,191,36,0.3);
+    border-radius: 100px;
+  }
+  .section-h {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900; line-height: 1; letter-spacing: -0.02em;
+    text-transform: uppercase; max-width: 900px;
+    margin-top: 20px;
+  }
+  .section-h em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  /* HERO */
+  .sobre-hero {
+    position: relative;
+    padding: 180px 24px 100px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background:
+      radial-gradient(60% 50% at 20% 10%, rgba(251,191,36,0.08), transparent 70%),
+      radial-gradient(40% 40% at 90% 90%, rgba(251,191,36,0.04), transparent 70%),
+      var(--bg);
+  }
+  @media (min-width: 1024px) { .sobre-hero { padding: 220px 48px 120px; } }
+  .hero-grid {
+    display: grid; gap: 60px; align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .hero-grid { grid-template-columns: 1.1fr 1fr; gap: 80px; }
+  }
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(52px, 8vw, 112px);
+    font-weight: 900; line-height: 0.92;
+    letter-spacing: -0.025em; text-transform: uppercase;
+    margin-top: 28px;
+  }
+  .hero-title em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    max-width: 560px; margin-top: 28px;
+    font-size: 19px; line-height: 1.65; color: var(--muted);
+  }
+  .hero-image {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 40px 80px -30px rgba(0,0,0,0.7);
+  }
+  .hero-image img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: contrast(1.05) saturate(1.05);
+  }
+  .hero-image::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(9,9,11,0) 50%, rgba(9,9,11,0.6) 100%);
+  }
+  .hero-image-caption {
+    position: absolute; bottom: 20px; left: 20px; right: 20px;
+    z-index: 1;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+  .hero-image-caption .loc {
+    font-size: 13px; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .hero-image-caption .sig {
+    font-size: 12px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase;
+  }
+
+  /* MANIFESTO */
+  .band { padding: 100px 24px; }
+  @media (min-width: 1024px) { .band { padding: 140px 48px; } }
+  .band.alt { background: var(--base); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  .manifesto {
+    max-width: 1100px; margin: 0 auto;
+    text-align: center;
+  }
+  .manifesto-q {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(32px, 4.4vw, 58px);
+    font-weight: 800; line-height: 1.08;
+    letter-spacing: -0.015em;
+    color: var(--text);
+    margin-top: 32px;
+  }
+  .manifesto-q em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .manifesto-author {
+    margin-top: 40px;
+    display: inline-flex; align-items: center; gap: 14px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .manifesto-author::before {
+    content: ''; display: block;
+    width: 48px; height: 1px; background: var(--accent);
+  }
+
+  /* STATS */
+  .stats-band {
+    display: grid; gap: 1px;
+    grid-template-columns: repeat(2, 1fr);
+    background: var(--border);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  @media (min-width: 1024px) {
+    .stats-band { grid-template-columns: repeat(4, 1fr); }
+  }
+  .stat {
+    background: var(--bg);
+    padding: 56px 32px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(56px, 7vw, 96px);
+    font-weight: 900; line-height: 1;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+  }
+  .stat-num sup {
+    font-size: 0.5em;
+    vertical-align: top;
+    margin-left: 4px;
+  }
+  .stat-label {
+    margin-top: 12px;
+    font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+
+  /* EQUIPA */
+  .equipa-grid {
+    display: grid; gap: 24px; margin-top: 60px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 768px) {
+    .equipa-grid {
+      grid-template-columns: 1.2fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 28px;
+    }
+    .equipa-grid > :nth-child(1) { grid-row: span 2; }
+  }
+  .equipa-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    aspect-ratio: 4/5;
+    background: #0a0a0c;
+  }
+  .equipa-card.wide { aspect-ratio: 16/10; }
+  @media (min-width: 768px) {
+    .equipa-card:first-child { aspect-ratio: auto; min-height: 640px; }
+  }
+  .equipa-card img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 1.2s cubic-bezier(.2,.8,.2,1);
+  }
+  .equipa-card:hover img { transform: scale(1.06); }
+  .equipa-card::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(9,9,11,0) 40%, rgba(9,9,11,0.95) 100%);
+    pointer-events: none;
+  }
+  .equipa-label {
+    position: absolute; bottom: 24px; left: 24px; right: 24px;
+    z-index: 1;
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+  .equipa-label .tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent);
+    padding: 5px 10px;
+    background: rgba(10,10,12,0.7);
+    border: 1px solid rgba(251,191,36,0.25);
+    border-radius: 4px;
+    backdrop-filter: blur(8px);
+    margin-bottom: 14px;
+  }
+  .equipa-label .t {
+    font-size: 24px; font-weight: 800; color: var(--text);
+    line-height: 1.1; letter-spacing: -0.01em;
+  }
+  .equipa-label .d {
+    margin-top: 8px;
+    font-size: 14px; color: var(--muted); line-height: 1.5;
+    font-family: 'Barlow', sans-serif;
+  }
+
+  /* VALORES (pilares) */
+  .pilares {
+    display: grid; gap: 28px; margin-top: 60px;
+  }
+  @media (min-width: 768px) { .pilares { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .pilares { grid-template-columns: repeat(4, 1fr); } }
+  .pilar {
+    position: relative;
+    padding: 40px 32px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(24,24,27,0.6) 0%, rgba(10,10,12,0.6) 100%);
+    transition: transform 0.4s, border-color 0.4s;
+    overflow: hidden;
+  }
+  .pilar::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0.4; transition: opacity 0.3s;
+  }
+  .pilar:hover { transform: translateY(-4px); border-color: rgba(251,191,36,0.25); }
+  .pilar:hover::before { opacity: 1; }
+  .pilar-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 64px; font-weight: 900; line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(251,191,36,0.4);
+    letter-spacing: -0.02em;
+  }
+  .pilar-t {
+    margin-top: 24px;
+    font-size: 22px; font-weight: 800; letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .pilar-d {
+    margin-top: 14px;
+    color: var(--muted); font-size: 15px; line-height: 1.65;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    margin-top: 60px;
+    display: grid; gap: 40px;
+  }
+  @media (min-width: 900px) { .timeline { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
+  .tl-item {
+    position: relative;
+    padding: 32px 28px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: rgba(24,24,27,0.4);
+  }
+  .tl-year {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  .tl-title {
+    margin-top: 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px; font-weight: 800;
+    color: var(--text); letter-spacing: -0.01em; line-height: 1.1;
+  }
+  .tl-desc {
+    margin-top: 12px;
+    color: var(--muted); font-size: 15px; line-height: 1.65;
+  }
+
+  /* CTA */
+  .cta-band {
+    padding: 120px 24px;
+    background:
+      radial-gradient(60% 80% at 50% 0%, rgba(251,191,36,0.1), transparent 70%),
+      var(--bg);
+    border-top: 1px solid var(--border);
+  }
+  @media (min-width: 1024px) { .cta-band { padding: 160px 48px; } }
+  .cta-inner {
+    max-width: 900px; margin: 0 auto;
+    text-align: center;
+  }
+  .cta-h {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(44px, 6vw, 80px);
+    font-weight: 900; line-height: 0.98;
+    letter-spacing: -0.02em; text-transform: uppercase;
+    margin-top: 24px;
+  }
+  .cta-h em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .cta-sub {
+    max-width: 640px; margin: 28px auto 0;
+    font-size: 18px; color: var(--muted); line-height: 1.65;
+  }
+  .cta-btns {
+    margin-top: 44px;
+    display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;
+  }
+  .btn-primary, .btn-ghost {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 18px 28px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 800;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .btn-primary {
+    background: var(--accent); color: #000;
+    border: 1px solid var(--accent);
+  }
+  .btn-primary:hover { transform: translateY(-2px); background: var(--accent2); }
+  .btn-ghost {
+    color: var(--text); border: 1px solid var(--border);
+    background: transparent;
+  }
+  .btn-ghost:hover { border-color: var(--text); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 24px;
+  }
+  .footer-inner {
+    max-width: 1440px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 16px;
+    justify-content: space-between; align-items: center;
+    font-size: 13px; color: var(--muted);
+  }
+  .footer-tag { font-style: italic; color: var(--muted2); }
+
+  /* SECTION HEAD */
+  .section-head { max-width: 780px; }
+  .section-lede {
+    margin-top: 20px;
+    font-size: 18px; color: var(--muted); line-height: 1.65;
+  }
+
+  /* FADE */
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.8s, transform 0.8s; }
+  .fade-up.visible { opacity: 1; transform: none; }
+
+  /* WhatsApp floating */
+  .wa-float {
+    position: fixed; right: 22px; bottom: 22px; z-index: 90;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #25D366; color: white;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; box-shadow: 0 10px 30px rgba(37, 211, 102, 0.35);
+    transition: transform 0.2s;
+  }
+  .wa-float:hover { transform: translateY(-3px); }
+
+  /* Pulse live dot */
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.6); }
+    70% { box-shadow: 0 0 0 10px rgba(239,68,68,0); }
+    100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+  }
+</style>
+</head>
+<body>
+
+<nav class="main-nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="index.html#inicio" class="logo"><img src="assets/serral-logo-white.png" alt="SERRAL" /></a>
+    <ul class="nav-links">
+      <li><a href="index.html#inicio">Início</a></li>
+      <li><a href="Sobre.html" class="active">Quem Somos</a></li>
+      <li><a href="Servicos.html">Serviços</a></li>
+      <li><a href="Portfolio.html">Projetos</a></li>
+      <li><a href="index.html#contacto">Contacto</a></li>
+    </ul>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+      <span class="bars"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-head">
+    <a href="index.html#inicio" class="logo"><img src="assets/serral-logo-white.png" alt="SERRAL" /></a>
+    <button class="mobile-menu-close" id="menuClose" aria-label="Fechar menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <ul>
+    <li><a class="mlink" href="index.html#inicio">Início</a></li>
+    <li><a class="mlink active" href="Sobre.html">Quem Somos</a></li>
+    <li><a class="mlink" href="Servicos.html">Serviços</a></li>
+    <li><a class="mlink" href="Portfolio.html">Projetos</a></li>
+    <li><a class="mlink" href="index.html#contacto">Contacto</a></li>
+  </ul>
+  <div class="mcta">
+    <a class="primary" href="index.html#contacto">Pedir Orçamento</a>
+    <a class="ghost" href="https://wa.me/244928124079?text=Ol%C3%A1%20Serral%2C%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="sobre-hero">
+  <div class="container hero-grid">
+    <div class="fade-up">
+      <span class="eyebrow">Sobre a SERRAL</span>
+      <h1 class="hero-title">Não trabalhamos<br/>ferro. <em>Assinamos obra.</em></h1>
+      <p class="hero-sub">
+        Na <strong style="color: var(--text);">Serral — Serralharia de Ferros e Alumínios, Lda.</strong>, não nos limitamos a trabalhar ferro e alumínio — transformamos matéria-prima em soluções duráveis, funcionais e com identidade própria. Com mais de uma década de experiência, construímos uma reputação assente no rigor, na qualidade e no compromisso com cada cliente.
+      </p>
+    </div>
+    <div class="fade-up hero-image">
+      <video
+        src="assets/videos/hero-janela.mp4"
+        
+        autoplay muted loop playsinline
+        style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </video>
+      <div class="hero-image-caption">
+        <span class="loc">Luanda · Angola</span>
+        <span class="sig">Equipa própria · 2015–</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="band alt">
+  <div class="container">
+    <div class="manifesto fade-up">
+      <span class="eyebrow">A nossa história</span>
+      <p class="manifesto-q">
+        O <em>rigor</em> como herança.
+      </p>
+      <p class="manifesto-q" style="font-size: clamp(22px, 2.4vw, 30px); font-weight: 500; margin-top: 40px; max-width: 900px; margin-left: auto; margin-right: auto; color: var(--muted); line-height: 1.55; text-align: left;">
+        Há mais de uma década, a Serral nasceu de uma constatação simples no estaleiro: obras de grande valor estavam a ser comprometidas por acabamentos deficientes, janelas sem vedação adequada e estruturas que perdiam qualidade em pouco tempo.
+      </p>
+      <p class="manifesto-q" style="font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; margin-top: 24px; max-width: 900px; margin-left: auto; margin-right: auto; color: var(--text); line-height: 1.45; text-align: left;">
+        Percebemos rapidamente que o mercado não precisava de mais improviso. Precisava de <em>compromisso, método e responsabilidade.</em>
+      </p>
+      <div class="manifesto-author" style="margin-top: 56px;">A Direção Técnica SERRAL</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stat fade-up">
+    <div class="stat-num">10<sup>+</sup></div>
+    <div class="stat-label">Anos de mercado</div>
+  </div>
+  <div class="stat fade-up">
+    <div class="stat-num">250<sup>+</sup></div>
+    <div class="stat-label">Obras entregues</div>
+  </div>
+  <div class="stat fade-up">
+    <div class="stat-num">48h</div>
+    <div class="stat-label">Resposta técnica</div>
+  </div>
+  <div class="stat fade-up">
+    <div class="stat-num">100<sup>%</sup></div>
+    <div class="stat-label">Execução própria</div>
+  </div>
+</div>
+
+<!-- DECISÃO: produção própria -->
+<section class="band">
+  <div class="container">
+    <div style="display: grid; gap: 60px; align-items: center;" class="decisao-grid">
+      <div class="fade-up">
+        <span class="eyebrow">A decisão</span>
+        <h2 class="section-h">Produção própria <em>ou nada.</em></h2>
+        <p class="section-lede" style="max-width: 620px;">
+          Desde o primeiro dia, assumimos que o nosso nome estaria presente em todas as fases do processo. Para garantir a qualidade que idealizávamos, optámos por não depender de terceiros.
+        </p>
+        <p class="section-lede" style="max-width: 620px; margin-top: 20px;">
+          Criámos o nosso próprio espaço de produção, investimos numa equipa qualificada e adotámos um princípio fundamental: <strong style="color: var(--text); font-style: italic;">quem projeta, executa.</strong>
+        </p>
+        <div style="margin-top: 40px; padding: 28px 32px; border-left: 3px solid var(--accent); background: rgba(251,191,36,0.04); border-radius: 0 12px 12px 0;">
+          <div style="font-family: 'Barlow Condensed', sans-serif; font-size: clamp(24px, 2.8vw, 34px); font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; color: var(--text);">
+            Nós produzimos.<br/>
+            Nós montamos.<br/>
+            <em style="font-style: italic; background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Nós assinamos.</em>
+          </div>
+        </div>
+      </div>
+      <div class="fade-up" style="position: relative; aspect-ratio: 4/3; border-radius: 20px; overflow: hidden; border: 1px solid var(--border);">
+        <video
+          src="assets/videos/oficina-producao.mp4"
+          poster="assets/oficina/oficina-serral.png"
+          autoplay muted loop playsinline
+          style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        </video>
+        <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,9,11,0) 50%, rgba(9,9,11,0.7) 100%); pointer-events: none;"></div>
+        <div style="position: absolute; bottom: 20px; left: 20px; font-family: 'Barlow Condensed', sans-serif; display: flex; align-items: center; gap: 10px;">
+          <span style="display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); padding: 5px 10px; background: rgba(10,10,12,0.7); border: 1px solid rgba(251,191,36,0.25); border-radius: 4px;">
+            <span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 0 0 rgba(239,68,68,0.6); animation: pulse 1.8s infinite;"></span>
+            Oficina · Luanda
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (min-width: 1024px) {
+    .decisao-grid { grid-template-columns: 1fr 1fr !important; gap: 80px !important; }
+  }
+</style>
+
+<!-- DÉCADA / OBRAS -->
+<section class="band alt">
+  <div class="container">
+    <div class="section-head fade-up" style="max-width: 900px; margin: 0 auto; text-align: center;">
+      <span class="eyebrow">Uma década, zero atalhos</span>
+      <h2 class="section-h" style="margin-left: auto; margin-right: auto;">Crescemos com <em>presença ativa</em> em oficina e em obra.</h2>
+      <p class="section-lede" style="max-width: 780px; margin-left: auto; margin-right: auto;">
+        Da caixilharia de alumínio de alta precisão às estruturas metálicas que sustentam projetos ambiciosos, cada trabalho reforçou a nossa experiência e resiliência. Num mercado exigente como o de Angola, onde o clima e o tempo testam todos os materiais, trabalhamos com soluções pensadas para durar.
+      </p>
+      <p class="section-lede" style="max-width: 780px; margin-left: auto; margin-right: auto; margin-top: 20px; color: var(--text); font-weight: 500;">
+        Mais do que fornecer produtos, entregamos <em style="font-style: italic; background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">confiança</em> — a certeza de que, com o passar dos anos, a qualidade se mantém visível.
+      </p>
+    </div>
+    <div class="equipa-grid" style="margin-top: 80px;">
+      <div class="equipa-card fade-up">
+        <img src="assets/oficina/oficina-serral.png" alt="Oficina Serral" />
+        <div class="equipa-label">
+          <span class="tag">Oficina · Luanda</span>
+          <div class="t">Espaço próprio de produção</div>
+          <div class="d">Corte, dobra, soldadura e pré-montagem sob o mesmo tecto.</div>
+        </div>
+      </div>
+      <div class="equipa-card fade-up">
+        <img src="assets/oficina/cnc-corte.png" alt="Corte CNC de precisão" />
+        <div class="equipa-label">
+          <span class="tag">CNC</span>
+          <div class="t">Alta precisão</div>
+          <div class="d">Tolerâncias reduzidas, acabamento peça a peça.</div>
+        </div>
+      </div>
+      <div class="equipa-card fade-up">
+        <img src="assets/oficina/equipa-serral-nova.png" alt="Equipa Serral" />
+        <div class="equipa-label">
+          <span class="tag">Equipa</span>
+          <div class="t">Oficiais qualificados</div>
+          <div class="d">Formação contínua e responsabilidade técnica em cada obra.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILARES / O QUE NOS DEFINE -->
+<section class="band">
+  <div class="container">
+    <div class="section-head fade-up">
+      <span class="eyebrow">O que nos define</span>
+      <h2 class="section-h">Três princípios <em>inegociáveis.</em></h2>
+      <p class="section-lede">Movem-nos princípios claros que orientam cada projeto — e que o cliente sente desde o primeiro contacto até à última peça instalada.</p>
+    </div>
+    <div class="pilares" style="grid-template-columns: 1fr;">
+      <div class="pilar fade-up">
+        <div class="pilar-num">01</div>
+        <div class="pilar-t">Paixão pela execução</div>
+        <div class="pilar-d">Transformar materiais em soluções que marcam pela presença e pela funcionalidade. A execução não é um passo final — é o nosso ofício.</div>
+      </div>
+      <div class="pilar fade-up">
+        <div class="pilar-num">02</div>
+        <div class="pilar-t">Compromisso com prazos</div>
+        <div class="pilar-d">Respondemos com rapidez e cumprimos rigorosamente o que prometemos. Sem surpresas, sem desculpas — só planeamento realista e execução séria.</div>
+      </div>
+      <div class="pilar fade-up">
+        <div class="pilar-num">03</div>
+        <div class="pilar-t">Excelência no acabamento</div>
+        <div class="pilar-d">Cada detalhe conta, e é nele que se distingue o trabalho comum do trabalho de qualidade superior. O nosso acabamento é a assinatura visível da obra.</div>
+      </div>
+    </div>
+    <div class="fade-up" style="margin-top: 80px; max-width: 900px; padding: 48px; border: 1px solid var(--border); border-radius: 20px; background: linear-gradient(180deg, rgba(24,24,27,0.6) 0%, rgba(10,10,12,0.6) 100%);">
+      <p style="font-family: 'Barlow Condensed', sans-serif; font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; line-height: 1.35; color: var(--text); letter-spacing: -0.01em;">
+        Na Serral, assumimos cada projeto com <em style="font-style: italic; background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">responsabilidade, transparência e profissionalismo.</em> Trabalhamos para que cada obra seja não apenas concluída, mas valorizada — hoje e no futuro.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (min-width: 1100px) { .pilares { grid-template-columns: repeat(3, 1fr) !important; } }
+</style>
+
+<!-- CTA -->
+<section class="cta-band">
+  <div class="cta-inner fade-up">
+    <span class="eyebrow">Próximo passo</span>
+    <h2 class="cta-h">A sua obra merece <em>mais que estrutura.</em></h2>
+    <p class="cta-sub">
+      Envie o projeto, a planta ou apenas uma ideia. Respondemos em 48h com leitura técnica e orçamento honesto.
+    </p>
+    <div class="cta-btns">
+      <a href="index.html#contacto" class="btn-primary">Pedir Orçamento →</a>
+      <a href="Portfolio.html" class="btn-ghost">Ver Portfólio</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>© 2026 <strong style="color: var(--text); font-style: italic;">SERRAL</strong>. Todos os direitos reservados.</div>
+    <div class="footer-tag">Não é alumínio. É superioridade.</div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/244928124079?text=Ol%C3%A1%20Serral%2C%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  // Nav hide-on-scroll
+  (function(){
+    const nav = document.getElementById('mainNav');
+    let lastY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y > 100 && y > lastY) nav.classList.add('nav-hidden');
+      else nav.classList.remove('nav-hidden');
+      lastY = y;
+    });
+    const t = document.getElementById('menuToggle');
+    const c = document.getElementById('menuClose');
+    const m = document.getElementById('mobileMenu');
+    if (!t || !m) return;
+    const open = () => { m.classList.add('open'); t.classList.add('is-open'); document.body.style.overflow='hidden'; };
+    const close = () => { m.classList.remove('open'); t.classList.remove('is-open'); document.body.style.overflow=''; };
+    t.addEventListener('click', () => { m.classList.contains('open') ? close() : open(); });
+    c && c.addEventListener('click', close);
+    m.querySelectorAll('.mlink').forEach(a => { const x = a.textContent.trim(); a.innerHTML = '<span class="mlink-orig">' + x + '</span><span class="mlink-clone">' + x + '</span>'; });
+    m.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+  })();
+
+  // Fade up on scroll
+  (function(){
+    const els = document.querySelectorAll('.fade-up');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+  })();
+</script>
+<script src="assets/exit-popup.js"></script>
+</body>
+</html>

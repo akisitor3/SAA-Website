@@ -1,0 +1,16 @@
+# Ficheiros grandes geridos directamente no VPS
+assets/portfolio/
+assets/videos/
+
+# Ficheiros do servidor
+cgi-bin/
+screenshots/
+uploads/
+.well-known/
+debug-*.png
+debug-*.jpg
+
+# macOS
+.DS_Store
+._*
+assets/services/*.png
