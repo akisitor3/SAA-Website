@@ -15,6 +15,7 @@
 - Zona de Luanda da obra por confirmar no Serral Nexus.
 
 ### Git log
+- `0cb76bc` · 10/12/2026 · feat(portfolio): obra Apartamento — alumínio preto a seguir à CEMEDIC (v1.3.0)
 
 ## [1.2.0] — 10/12/2026
 
