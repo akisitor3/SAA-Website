@@ -1,5 +1,18 @@
 # CHANGELOG — serralangola.com
 
+## [1.4.1] — 10/12/2026
+
+### Novas funcionalidades
+- Nenhuma.
+
+### Melhorias
+- Obra «Janelas e portas — Rainha Ginga» (SRL-039): 1 vídeo do envidraçado com as paredes amarelas e a equipa (estabilizado, sem som).
+
+### Correcções
+- Nenhuma.
+
+### Git log
+
 ## [1.4.0] — 10/12/2026
 
 ### Novas funcionalidades
@@ -12,7 +25,7 @@
 - Nenhuma.
 
 ### Pendentes conhecidos
-- 2 vídeos por atribuir: VID-20260128-WA0009 (vidros em obra, muito pó — provavelmente Maianga) e VID-20260225-WA0006 (escritório com parede amarela e vidro grande — não corresponde a nenhuma obra do site).
+- VID-20260128-WA0009 (vidros com pó) ficou de fora.
 
 ### Git log
 - `03e80a3` · 10/12/2026 · feat(portfolio): vídeos nas obras Patriota (2025) e Maianga (v1.4.0)
