@@ -12,6 +12,7 @@
 - Nenhuma.
 
 ### Git log
+- `8374bca` · 10/12/2026 · feat(portfolio): obra Apartamento — Rua dos Heróis a seguir à CEMEDIC; ano opcional (v1.2.0)
 
 ## [1.1.1] — 10/12/2026
 
