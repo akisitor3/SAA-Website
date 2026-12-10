@@ -1,5 +1,18 @@
 # CHANGELOG — serralangola.com
 
+## [1.1.1] — 10/12/2026
+
+### Novas funcionalidades
+- Nenhuma.
+
+### Melhorias
+- Nenhuma.
+
+### Correcções
+- Obra CEMEDIC no Portfólio: nome completo «CEMEDIC Luanda — Centro Médico de Diagnóstico» e local «Luanda · Miramar» (antes «Angola»).
+
+### Git log
+
 ## [1.1.0] — 10/12/2026
 
 ### Novas funcionalidades
@@ -14,7 +27,6 @@
 - Nenhuma.
 
 ### Pendentes conhecidos
-- Local da obra CEMEDIC indicado como «Angola» até a Beia confirmar a cidade.
 - As fotografias em `assets/portfolio/` continuam fora do deploy automático (enviadas à mão para o servidor).
 
 ### Git log
