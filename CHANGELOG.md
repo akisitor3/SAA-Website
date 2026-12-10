@@ -12,6 +12,7 @@
 - Nenhuma.
 
 ### Git log
+- `5a8b9ce` · 10/12/2026 · feat(portfolio): vídeo na obra Rainha Ginga SRL-039 (v1.4.1)
 
 ## [1.4.0] — 10/12/2026
 
