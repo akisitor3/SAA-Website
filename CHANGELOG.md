@@ -1,5 +1,18 @@
 # CHANGELOG — serralangola.com
 
+## [1.3.1] — 10/12/2026
+
+### Novas funcionalidades
+- Nenhuma.
+
+### Melhorias
+- Nenhuma.
+
+### Correcções
+- Obra SRL-051: título «Edifício Ingombota Palace — apartamento em alumínio preto» e local «Luanda · Edifício Ingombota Palace» (antes só «Luanda»).
+
+### Git log
+
 ## [1.3.0] — 10/12/2026
 
 ### Novas funcionalidades
@@ -10,9 +23,6 @@
 
 ### Correcções
 - Nenhuma.
-
-### Pendentes conhecidos
-- Zona de Luanda da obra por confirmar no Serral Nexus.
 
 ### Git log
 - `0cb76bc` · 10/12/2026 · feat(portfolio): obra Apartamento — alumínio preto a seguir à CEMEDIC (v1.3.0)
