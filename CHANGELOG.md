@@ -18,3 +18,4 @@
 - As fotografias em `assets/portfolio/` continuam fora do deploy automático (enviadas à mão para o servidor).
 
 ### Git log
+- `ab946d7` · 10/12/2026 · feat(portfolio): obra CEMEDIC em primeiro lugar + leitor de vídeo na galeria (v1.1.0)
