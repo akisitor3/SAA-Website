@@ -1,5 +1,18 @@
 # CHANGELOG — serralangola.com
 
+## [1.4.2] — 10/12/2026
+
+### Novas funcionalidades
+- Nenhuma.
+
+### Melhorias
+- Obra «Janelas e portas — Maianga» (SRL-038): 3.º vídeo, dos vidros já montados com a obra em curso (legenda na galeria).
+
+### Correcções
+- Nenhuma.
+
+### Git log
+
 ## [1.4.1] — 10/12/2026
 
 ### Novas funcionalidades
@@ -26,7 +39,6 @@
 - Nenhuma.
 
 ### Pendentes conhecidos
-- VID-20260128-WA0009 (vidros com pó) ficou de fora.
 
 ### Git log
 - `03e80a3` · 10/12/2026 · feat(portfolio): vídeos nas obras Patriota (2025) e Maianga (v1.4.0)
