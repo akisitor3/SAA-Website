@@ -1,5 +1,21 @@
 # CHANGELOG — serralangola.com
 
+## [1.3.0] — 10/12/2026
+
+### Novas funcionalidades
+- **Portfólio: obra «Apartamento — caixilharia em alumínio preto»** (Luanda, 2026), a seguir à CEMEDIC, com 2 fotografias retocadas: lavandaria (porta e janela pretas) e porta da varanda na limpeza de entrega (código SRL-051). Sem o nome da cliente.
+
+### Melhorias
+- Nenhuma.
+
+### Correcções
+- Nenhuma.
+
+### Pendentes conhecidos
+- Zona de Luanda da obra por confirmar no Serral Nexus.
+
+### Git log
+
 ## [1.2.0] — 10/12/2026
 
 ### Novas funcionalidades
