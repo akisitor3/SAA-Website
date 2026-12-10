@@ -12,6 +12,7 @@
 - Obra SRL-051: título «Edifício Ingombota Palace — apartamento em alumínio preto» e local «Luanda · Edifício Ingombota Palace» (antes só «Luanda»).
 
 ### Git log
+- `4ce4bf0` · 10/12/2026 · fix(portfolio): SRL-051 no Edifício Ingombota Palace (v1.3.1)
 
 ## [1.3.0] — 10/12/2026
 
