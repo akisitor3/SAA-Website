@@ -12,6 +12,7 @@
 - Obra CEMEDIC no Portfólio: nome completo «CEMEDIC Luanda — Centro Médico de Diagnóstico» e local «Luanda · Miramar» (antes «Angola»).
 
 ### Git log
+- `9e9953a` · 10/12/2026 · fix(portfolio): CEMEDIC Luanda — Centro Médico de Diagnóstico, Luanda · Miramar (v1.1.1)
 
 ## [1.1.0] — 10/12/2026
 
