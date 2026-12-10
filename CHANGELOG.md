@@ -1,5 +1,21 @@
 # CHANGELOG — serralangola.com
 
+## [1.4.0] — 10/12/2026
+
+### Novas funcionalidades
+- **Vídeos em obras existentes:** «Janelas e portas — Patriota» (2025) com 1 vídeo da porta de vidro fosco; «Janelas e portas — Maianga» com 2 vídeos das janelas com vista para a baía. Vídeos estabilizados, com cor acertada e sem som.
+
+### Melhorias
+- Nenhuma.
+
+### Correcções
+- Nenhuma.
+
+### Pendentes conhecidos
+- 2 vídeos por atribuir: VID-20260128-WA0009 (vidros em obra, muito pó — provavelmente Maianga) e VID-20260225-WA0006 (escritório com parede amarela e vidro grande — não corresponde a nenhuma obra do site).
+
+### Git log
+
 ## [1.3.1] — 10/12/2026
 
 ### Novas funcionalidades
