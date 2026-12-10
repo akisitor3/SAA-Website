@@ -13,10 +13,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Gerar version.json
+        run: |
+          printf '{"versao":"%s","commit":"%s","data":"%s"}\n' "$(cat VERSION)" "${GITHUB_SHA::8}" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > version.json
+          cat version.json
+
       - name: Deploy via rsync
         uses: burnett01/rsync-deployments@7.0.1
         with:
-          switches: -avz --delete --exclude='assets/portfolio/' --exclude='assets/videos/' --exclude='cgi-bin/' --exclude='screenshots/' --exclude='uploads/' --exclude='.well-known/'
+          switches: -avz --delete --exclude='assets/portfolio/' --exclude='assets/videos/' --exclude='cgi-bin/' --exclude='screenshots/' --exclude='uploads/' --exclude='.well-known/' --exclude='docs/' --exclude='CHANGELOG.md' --exclude='VERSION' --exclude='.github/' --exclude='.git/'
           path: ./
           remote_path: /home/akisitor3/web/serralangola.com/public_html/
           remote_host: ${{ secrets.VPS_HOST }}
