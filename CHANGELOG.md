@@ -1,5 +1,18 @@
 # CHANGELOG — serralangola.com
 
+## [1.2.0] — 10/12/2026
+
+### Novas funcionalidades
+- **Portfólio: obra «Apartamento — Rua dos Heróis»** (Luanda), logo a seguir à CEMEDIC, com 5 fotografias retocadas: janela de canto, passa-pratos da cozinha com quadrícula, janela projectante (fechada e aberta) e pormenor da calha (código SRL-050).
+
+### Melhorias
+- O ano de uma obra passa a ser opcional: sem ano, o cartão e a legenda não o mostram.
+
+### Correcções
+- Nenhuma.
+
+### Git log
+
 ## [1.1.1] — 10/12/2026
 
 ### Novas funcionalidades

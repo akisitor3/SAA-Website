@@ -588,6 +588,25 @@ const PROJECTS = [
     tag: 'Obra Recente'
   },
   {
+    id: 'apartamento-rua-herois',
+    code: 'SRL-050',
+    image: 'assets/portfolio/rua-herois-1-canto-rua.jpg',
+    gallery: [
+      'assets/portfolio/rua-herois-1-canto-rua.jpg',
+      'assets/portfolio/rua-herois-2-cozinha.jpg',
+      'assets/portfolio/rua-herois-3-projectante-fechada.jpg',
+      'assets/portfolio/rua-herois-4-projectante-aberta.jpg',
+      'assets/portfolio/rua-herois-5-calha.jpg'
+    ],
+    title: 'Apartamento — Rua dos Heróis',
+    category: 'Janelas & Portas',
+    categoryId: 'caixilharia',
+    location: 'Luanda · Rua dos Heróis',
+    year: '',
+    desc: 'Caixilharia em alumínio branco para apartamento: janelas de correr (incluindo janela de canto), passa-pratos de cozinha com quadrícula e janelas projectantes.',
+    tag: 'Residencial'
+  },
+  {
     id: 'vivenda-piscina-talatona',
     image: 'assets/portfolio/vivenda-piscina-fachada-02.jpg',
     gallery: [
@@ -1537,7 +1556,7 @@ function App() {
                 <p className="project-desc">{p.desc}</p>
                 <div className="project-meta">
                   <span><IconPin /> <b>{p.location}</b></span>
-                  <span><IconCal /> <b>{p.year}</b></span>
+                  {p.year && <span><IconCal /> <b>{p.year}</b></span>}
                 </div>
               </div>
             </div>
@@ -1611,7 +1630,7 @@ function App() {
             <div className="lightbox-caption">
               {lightbox.refCode && <div className="lightbox-code">{lightbox.refCode}</div>}
               <b>{lightbox.title}</b>
-              <span>{lightbox.location} · {lightbox.year}</span>
+              <span>{[lightbox.location, lightbox.year].filter(Boolean).join(' · ')}</span>
               {lightbox.gallery && lightbox.gallery[lbIndex] && lightbox.gallery[lbIndex].desc && (
                 <p style={{marginTop:'8px',fontSize:'13px',color:'var(--muted)',lineHeight:1.5}}>{lightbox.gallery[lbIndex].desc}</p>
               )}
